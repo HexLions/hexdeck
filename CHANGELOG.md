@@ -13,6 +13,8 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   ⚠️ Beta.
 - **HAProxy**: sessions and requests, which backends answer, and every
   server with its health check, from the statistics page. ⚠️ Beta.
+- **NGINX**: active connections, what they are doing, requests per second
+  and dropped connections, from the stub_status page. ⚠️ Beta.
 
 ## 0.37.0 (2026-11-16)
 

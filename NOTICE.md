@@ -678,6 +678,12 @@ Updated at every milestone.
   of a status counts (`UP 1/3`, `MAINT(via)`). Checked against HAProxy 3.0.11
   from Debian 13 running locally, with a server put in maintenance over the
   admin socket, an unreachable server and backup, and a wrong password.
+- **NGINX's stub_status, read as the text it is.** Four lines matched by
+  their words, so another page of nginx, which answers 200 too, is told
+  apart. Requests per second come from two readings kept in the card's
+  cache, never closer than ten seconds, so two cards on one kept answer do
+  not read as zero. Checked against nginx 1.26.3 from Debian 13 running
+  locally, with requests held open, a reload and a refusing `allow`.
 - **The relationship with upstream, as upstream wants it.** DerKezorm said on
   [nexdeck#30](https://github.com/DerKezorm/nexdeck/issues/30) that nexdeck
   stays a solo project and takes no pull requests for adapters or engine work,

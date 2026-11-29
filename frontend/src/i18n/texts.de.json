@@ -2806,7 +2806,11 @@
     "The user of stats auth, if the page asks for one.": "Der Benutzer von stats auth, falls die Seite einen verlangt.",
     "HAProxy has no backend.": "HAProxy hat kein Backend.",
     "HAProxy has no server.": "HAProxy hat keinen Server.",
-    "Every server is up.": "Alle Server sind erreichbar."
+    "Every server is up.": "Alle Server sind erreichbar.",
+    "Active connections, how many are reading, writing and waiting, requests per second and dropped connections.": "Aktive Verbindungen, wie viele lesen, schreiben und warten, Anfragen pro Sekunde und verworfene Verbindungen.",
+    "NGINX from its stub_status page: connections now, what they are doing, requests per second and dropped connections.": "NGINX über seine stub_status-Seite: Verbindungen jetzt, was sie tun, Anfragen pro Sekunde und verworfene Verbindungen.",
+    "Only when auth_basic guards the status page.": "Nur wenn auth_basic die Statusseite schützt.",
+    "The address of the location with stub_status in nginx's configuration, such as http://nginx/nginx_status.": "Die Adresse der location mit stub_status in der Konfiguration von nginx, etwa http://nginx/nginx_status."
   },
   "labels": {
     "Jobs": "Jobs",
@@ -4207,6 +4211,8 @@
     "Maintenance": "Wartung",
     "Draining": "Wird geleert",
     "No new sessions": "Keine neuen Sitzungen",
-    "Up, not checked": "Erreichbar, ungeprüft"
+    "Up, not checked": "Erreichbar, ungeprüft",
+    "Active connections": "Aktive Verbindungen",
+    "Dropped": "Verworfen"
   }
 }
