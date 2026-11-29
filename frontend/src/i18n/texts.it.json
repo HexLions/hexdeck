@@ -2814,7 +2814,22 @@
     "Up to six PromQL queries as curves on one chart, with Prometheus' own history. The first one's latest value is the big number.": "Fino a sei query PromQL come curve in un unico grafico, con lo storico di Prometheus stesso. L’ultimo valore della prima è il numero grande.",
     "One curve per line: label | PromQL | colour | unit. Colour and unit may be left out; a colour is accent, blue, violet, pink, red, orange, yellow, green or #rrggbb. A query with several series draws one curve for each. Six curves at most.": "Una curva per riga: etichetta | PromQL | colore | unità. Colore e unità si possono omettere; i colori sono accent, blue, violet, pink, red, orange, yellow, green oppure #rrggbb. Una query con più serie disegna una curva per ciascuna. Al massimo sei curve.",
     "The last 30 minutes": "Gli ultimi 30 minuti",
-    "Compared with the first curve's latest value; drawn as a dashed line.": "Confrontato con l’ultimo valore della prima curva; disegnato come linea tratteggiata."
+    "Compared with the first curve's latest value; drawn as a dashed line.": "Confrontato con l’ultimo valore della prima curva; disegnato come linea tratteggiata.",
+    "What the Bambu Lab printers in Bambuddy are doing, the spools in their AMS, and the print queue.": "Che cosa stanno facendo le stampanti Bambu Lab in Bambuddy, le bobine nel loro AMS e la coda di stampa.",
+    "The address Bambuddy's web interface opens at.": "L’indirizzo a cui si apre l’interfaccia web di Bambuddy.",
+    "Settings > API Keys in Bambuddy, with the permission to read status. Not needed while Bambuddy runs without sign-in.": "Settings > API Keys in Bambuddy, con il permesso di leggere lo stato. Non serve finché Bambuddy funziona senza accesso.",
+    "Whether a printer is idle, printing, paused or in trouble, its job with progress and time left, the nozzle and bed temperatures, and its last print.": "Se una stampante è libera, sta stampando, è in pausa o ha problemi, il suo lavoro con avanzamento e tempo rimanente, le temperature di ugello e piatto e la sua ultima stampa.",
+    "Job": "Lavoro",
+    "Last print": "Ultima stampa",
+    "Empty takes the first printer.": "Vuoto prende la prima stampante.",
+    "AMS": "AMS",
+    "Each slot of a printer's AMS with its filament, colour and what is left on the spool.": "Ogni slot dell’AMS di una stampante con il suo filamento, il colore e quanto resta sulla bobina.",
+    "External spool": "Bobina esterna",
+    "Printers": "Stampanti",
+    "Every printer with its state, its job and how far the print has got.": "Ogni stampante con il suo stato, il suo lavoro e a che punto è la stampa.",
+    "Print queue": "Coda di stampa",
+    "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "I lavori in attesa nella coda di Bambuddy, nell’ordine in cui partiranno, e quelli in stampa ora.",
+    "Empty shows the queue of every printer.": "Vuoto mostra la coda di tutte le stampanti."
   },
   "labels": {
     "Jobs": "Job",
@@ -4152,7 +4167,7 @@
     "Open-Meteo has no forecast for these days.": "Open-Meteo non ha previsioni per questi giorni.",
     "Job": "Lavoro",
     "Progress": "Avanzamento",
-    "Slicing": "Slicing",
+    "Slicing": "Slicing in corso",
     "No filament is loaded in an AMS.": "Nessun filamento caricato in un AMS.",
     "Provisioning": "In provisioning",
     "Configuring": "In configurazione",
@@ -4235,6 +4250,17 @@
     "Count": "Contare",
     "Count of those on or open": "Quante sono accese o aperte",
     "Indoor": "Interno",
-    "Outdoor": "Esterno"
+    "Outdoor": "Esterno",
+    "Last print failed": "Ultima stampa non riuscita",
+    "Last print stopped": "Ultima stampa fermata",
+    "Last print cancelled": "Ultima stampa annullata",
+    "Nozzle 1": "Ugello 1",
+    "Nozzle 2": "Ugello 2",
+    "Unknown filament": "Filamento sconosciuto",
+    "The last print failed.": "L’ultima stampa non è riuscita.",
+    "Bambuddy is not connected to this printer.": "Bambuddy non è collegato a questa stampante.",
+    "This printer has no AMS and no external spool.": "Questa stampante non ha né AMS né bobina esterna.",
+    "Bambuddy has no printer, or the key may not see one.": "Bambuddy non ha stampanti, oppure la chiave non può vederne nessuna.",
+    "The queue is empty.": "La coda è vuota."
   }
 }

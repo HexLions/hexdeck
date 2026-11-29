@@ -1084,8 +1084,10 @@ class AuthFailed(AdapterError):
     #: until the service has no API keys at all in the version somebody is
     #: running, and then it sends them looking for a setting that is not there.
     def __init__(self, message: str = "The service rejected the credentials.",
-                 hint: str = "Check the API key or the password.") -> None:
+                 hint: str = "Check the API key or the password.", *, status: int | None = None) -> None:
         super().__init__(message, code="auth_failed", hint=hint)
+        #: The HTTP status that was refused (401 or 403), when it is known.
+        self.status = status
 
 
 class Unreachable(AdapterError):
