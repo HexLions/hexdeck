@@ -119,6 +119,8 @@ RENDERER_MIN: dict[str, tuple[int, int]] = {
     # Digits and nothing else; one row holds them.
     "segments": (2, 1),
     "list": (2, 2),
+    # A checklist: the title with its progress, then rows a finger can hit.
+    "checklist": (2, 2),
     # One row holds the sentence ("3 things need attention"); the rows come with the height.
     "attention": (2, 1),
     # A few lines of the chronicle, each with its time.
@@ -1067,11 +1069,14 @@ def shape_for_display(data: WidgetData, adapter: Adapter, widget_kind: str, opti
 class AdapterError(Exception):
     """A readable failure: what went wrong, and what the operator can do."""
 
-    def __init__(self, message: str, *, code: str = "adapter_error", hint: str = "") -> None:
+    def __init__(self, message: str, *, code: str = "adapter_error", hint: str = "", forget: bool = False) -> None:
         super().__init__(message)
         self.message = message
         self.code = code
         self.hint = hint
+        #: The card shows nothing of what it showed before: what it showed is not to be seen any more (a note
+        #: locked, deleted or no longer shared). Without it the last good values stay visible under the failure.
+        self.forget = forget
 
 
 class AuthFailed(AdapterError):
@@ -1079,8 +1084,10 @@ class AuthFailed(AdapterError):
     #: until the service has no API keys at all in the version somebody is
     #: running, and then it sends them looking for a setting that is not there.
     def __init__(self, message: str = "The service rejected the credentials.",
-                 hint: str = "Check the API key or the password.") -> None:
+                 hint: str = "Check the API key or the password.", *, status: int | None = None) -> None:
         super().__init__(message, code="auth_failed", hint=hint)
+        #: The HTTP status that was refused (401 or 403), when it is known.
+        self.status = status
 
 
 class Unreachable(AdapterError):
@@ -1467,7 +1474,8 @@ class Context:
         if auth_errors and response.status_code in (401, 403):
             raise AuthFailed()
         _refuse_a_giant_answer(url, response)
-        if key:
+        # A refusal or a failure is not kept: the next read asks again, as nexdeck does.
+        if key and response.status_code < 400:
             self._remember(key, time.monotonic() + cache_seconds, response)
         return response
 
