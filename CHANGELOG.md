@@ -31,6 +31,15 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   the spools in their AMS with the colour of each filament, and the print
   queue. From nexdeck 1.12.0.
 - **The nexpaper deadlines card names a follow-up.** From nexdeck 1.9.0.
+- **NATS**: whether the server is healthy, its clients busiest first, and
+  the JetStream streams with what their consumers still have to take.
+  ⚠️ Beta.
+- **HAProxy**: sessions and requests, which backends answer, and every
+  server with its health check, from the statistics page. ⚠️ Beta.
+- **NGINX**: active connections, what they are doing, requests per second
+  and dropped connections, from the stub_status page. ⚠️ Beta.
+- **Consul**: whether the servers have a leader, the services with their
+  health, and the checks that are failing. ⚠️ Beta.
 
 ### Fixed
 

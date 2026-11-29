@@ -665,6 +665,33 @@ Updated at every milestone.
   page, never from the per-sensor page that wants a key in the address.
   Checked against RackTemp 1.0.7 running locally with three sensors: one
   over its limit, one without limits and one that never reported.
+- **NATS from its monitoring port alone.** `/healthz`, `/varz`, `/connz`
+  and `/jsz`, read-only, never the client protocol. The counters run from
+  the server's start and are shown as such; a server without JetStream says
+  so with a 200, which the card reads as a fact, not a failure. Checked
+  against nats-server v2.15.3 running locally with two accounts, two named
+  clients, two streams and a durable consumer, and a second server without
+  JetStream.
+- **HAProxy's statistics page as CSV.** The same table the page shows,
+  with `;csv` after its address, parsed by its own first line of column
+  names, so a column HAProxy adds later shifts nothing. Only the first word
+  of a status counts (`UP 1/3`, `MAINT(via)`). Checked against HAProxy 3.0.11
+  from Debian 13 running locally, with a server put in maintenance over the
+  admin socket, an unreachable server and backup, and a wrong password.
+- **NGINX's stub_status, read as the text it is.** Four lines matched by
+  their words, so another page of nginx, which answers 200 too, is told
+  apart. Requests per second come from two readings kept in the card's
+  cache, never closer than ten seconds, so two cards on one kept answer do
+  not read as zero. Checked against nginx 1.26.3 from Debian 13 running
+  locally, with requests held open, a reload and a refusing `allow`.
+- **Consul without its internal UI endpoints.** The catalog and
+  `/v1/health/state/any`, every check in one call, instead of the
+  `/v1/internal/ui/` routes its own interface uses, which carry no
+  promise. A token that may read nothing is answered with empty lists and a
+  header saying so; the cards read the header rather than show an empty,
+  healthy datacenter. Checked against Consul 2.1.0 in dev mode running
+  locally, with ACLs on, a failing, a warning and a passing check, and three
+  kinds of token.
 - **The relationship with upstream, as upstream wants it.** DerKezorm said on
   [nexdeck#30](https://github.com/DerKezorm/nexdeck/issues/30) that nexdeck
   stays a solo project and takes no pull requests for adapters or engine work,
