@@ -1307,6 +1307,32 @@
         "Eine USV, die 0 W bei Last meldet, zeigt die aus der Last berechnete Leistung.",
         "nextasks ist aus der Beta."
       ]
+    },
+    "0.38.0": {
+      "lead": "HexDeck 0.38.0: fünf neue Dienste, wer per SMB an deinem TrueNAS hängt, und Diagramme mit mehreren Prometheus-Abfragen.",
+      "sections": [
+        {
+          "title": "Fünf neue Dienste",
+          "body": "NATS, HAProxy, NGINX und Consul, jeder am echten Dienst geprüft, und Pi-PaaS für die Apps auf einem Raspberry Pi, mit einem Neustart-Knopf, der aus bleibt, bis du ihn einschaltest.",
+          "path": "System > Anbindungen"
+        },
+        {
+          "title": "TrueNAS: SMB-Sitzungen",
+          "body": "Die Dienste-Karte zählt die offenen SMB-Sitzungen, und eine neue Karte zeigt, wer von welchem Rechner seit wann verbunden ist. TrueNAS 25.10 behält sie für sich, und die Karte sagt das in Grau. TrueNAS 24.10 über https verbindet sich jetzt.",
+          "path": "System > Anbindungen"
+        },
+        {
+          "title": "Aus nexdeck 1.12.0",
+          "body": "nexnotes mit einer Checkliste, die auf der Karte abgehakt wird, Bambuddy für Bambu-Lab-Drucker, Home-Assistant-Entitäten zu einer Zahl zusammengefasst oder über die Zeit gezeichnet, Prometheus mit bis zu sechs Abfragen in einem Diagramm, und Arcane 3.",
+          "path": "System > Anbindungen"
+        }
+      ],
+      "smallTitle": "Kleinere Dinge",
+      "small": [
+        "Eine Home-Assistant- oder JSON-API-Karte zeigt die eingestellten Nachkommastellen: 0,07 wird nicht mehr zu 0,1.",
+        "Die Anbindung zur Auswahl im Kartenblatt und eine Ablehnung kommen ins Bild, auch wenn du nach unten gescrollt hattest.",
+        "i18next wechselt auf 26.7.2 wegen GHSA-6jcc-5g8w-32mx."
+      ]
     }
   }
 }

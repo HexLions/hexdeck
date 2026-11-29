@@ -5,7 +5,10 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
-## Unreleased
+## 0.38.0 (2026-11-29)
+
+Five new services, SMB sessions on TrueNAS, and charts of several Prometheus
+queries, with nexdeck 1.9.0 to 1.12.0.
 
 ### Added
 
@@ -62,6 +65,8 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 
 ### Security
 
+- **i18next 26.7.2** for GHSA-6jcc-5g8w-32mx, where i18next's deepExtend
+  recursed into inherited built-ins and could be made to stall.
 - The picomatch advisory GHSA-fc5q-39xc-vjpf is accepted until the end of the
   year: it reaches only the build and test tools, and no fixed release exists.
   From nexdeck 1.9.0.
