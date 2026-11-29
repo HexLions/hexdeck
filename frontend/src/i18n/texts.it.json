@@ -2807,7 +2807,14 @@
     "Several entities as lines over the last hour, six hours, day or week, from Home Assistant's history.": "Più entità come linee nell'ultima ora, sei ore, giorno o settimana, dallo storico di Home Assistant.",
     "One per line, up to eight. A name after a | labels the line.": "Una per riga, fino a otto. Un nome dopo | dà il nome alla linea.",
     "1 hour": "1 ora",
-    "6 hours": "6 ore"
+    "6 hours": "6 ore",
+    "Any PromQL query as a number with a sparkline, as a list of series, or several queries as curves on one chart.": "Qualsiasi query PromQL come numero con sparkline, come elenco di serie o più query come curve in un unico grafico.",
+    "Several queries": "Più query",
+    "Queries": "Query",
+    "Up to six PromQL queries as curves on one chart, with Prometheus' own history. The first one's latest value is the big number.": "Fino a sei query PromQL come curve in un unico grafico, con lo storico di Prometheus stesso. L’ultimo valore della prima è il numero grande.",
+    "One curve per line: label | PromQL | colour | unit. Colour and unit may be left out; a colour is accent, blue, violet, pink, red, orange, yellow, green or #rrggbb. A query with several series draws one curve for each. Six curves at most.": "Una curva per riga: etichetta | PromQL | colore | unità. Colore e unità si possono omettere; i colori sono accent, blue, violet, pink, red, orange, yellow, green oppure #rrggbb. Una query con più serie disegna una curva per ciascuna. Al massimo sei curve.",
+    "The last 30 minutes": "Gli ultimi 30 minuti",
+    "Compared with the first curve's latest value; drawn as a dashed line.": "Confrontato con l’ultimo valore della prima curva; disegnato come linea tratteggiata."
   },
   "labels": {
     "Jobs": "Job",

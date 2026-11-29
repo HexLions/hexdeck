@@ -155,7 +155,7 @@ that one of thirty-five renderers draws.
 | UPS (apcupsd) | UPS, UPS details | | none: apcupsd's network server has no sign-in. TCP 3551 while `NETSERVER` is on and `NISIP` is not 127.0.0.1; every message is a two-byte length and the text, and the answer ends with an empty one. The watts are the load share of `NOMPOWER`, since apcupsd measures none |
 | Gotify | messages, message count | | client token (an application token may only write) |
 | ntfy | messages | | topic, and a token for a protected one |
-| Prometheus | query value, query list | | optional basic auth |
+| Prometheus | query value, query list, several queries (up to six PromQL queries as curves on one chart over the last 30 minutes, 6 hours or 24 hours, read from `/api/v1/query_range` so the chart is full at once; each curve with its own label, colour and unit; a query with several series draws one curve each; the first curve's latest value is the big number, and its thresholds are drawn as dashed lines; a query that fails is named under the chart) | | optional basic auth |
 | InfluxDB | status, tasks, buckets | | an API token (Load Data, API Tokens) that may read the organisation's buckets and tasks, as `Authorization: Token`, and the organisation's name. InfluxDB 2's API only. A task's failure shows InfluxDB's own error; the system buckets are left out |
 | Alertmanager | alerts, firing alerts, silences | | none, or basic auth when its web configuration or a proxy asks for it. API v2; only the version and the cluster are read from /api/v2/status, never the configuration it carries |
 | Grafana | alerts, status | | service account token; needs unified alerting, so Grafana 9.0 or newer |

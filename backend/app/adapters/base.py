@@ -1472,7 +1472,8 @@ class Context:
         if auth_errors and response.status_code in (401, 403):
             raise AuthFailed()
         _refuse_a_giant_answer(url, response)
-        if key:
+        # A refusal or a failure is not kept: the next read asks again, as nexdeck does.
+        if key and response.status_code < 400:
             self._remember(key, time.monotonic() + cache_seconds, response)
         return response
 
