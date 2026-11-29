@@ -2810,7 +2810,20 @@
     "Active connections, how many are reading, writing and waiting, requests per second and dropped connections.": "Conexiones activas, cuántas están leyendo, escribiendo y esperando, peticiones por segundo y conexiones descartadas.",
     "NGINX from its stub_status page: connections now, what they are doing, requests per second and dropped connections.": "NGINX desde su página stub_status: conexiones ahora, qué están haciendo, peticiones por segundo y conexiones descartadas.",
     "Only when auth_basic guards the status page.": "Solo si auth_basic protege la página de estado.",
-    "The address of the location with stub_status in nginx's configuration, such as http://nginx/nginx_status.": "La dirección de la location con stub_status en la configuración de nginx, por ejemplo http://nginx/nginx_status."
+    "The address of the location with stub_status in nginx's configuration, such as http://nginx/nginx_status.": "La dirección de la location con stub_status en la configuración de nginx, por ejemplo http://nginx/nginx_status.",
+    "A Consul datacenter: whether it has a leader, its services with their health, and the checks that are failing.": "Un datacenter de Consul: si tiene líder, sus servicios con su estado y los chequeos que fallan.",
+    "Datacenter": "Datacenter",
+    "Empty for the agent's own.": "Vacío para el del propio agente.",
+    "Every service with its tags, how many instances it has and how its checks stand; the failing first.": "Cada servicio con sus etiquetas, cuántas instancias tiene y cómo están sus chequeos; los que fallan primero.",
+    "Failing checks": "Chequeos que fallan",
+    "The SecretID of a token that may read nodes and services. Empty when ACLs are off.": "El SecretID de un token que pueda leer nodos y servicios. Vacío si las ACL están desactivadas.",
+    "The address of a Consul agent's HTTP API, usually port 8500.": "La dirección de la API HTTP de un agente de Consul, normalmente el puerto 8500.",
+    "The checks that are warning or critical, with their node, service and what they printed.": "Los chequeos en aviso o críticos, con su nodo, servicio y lo que imprimieron.",
+    "The services and nodes, the checks passing, warning and critical, and whether the servers have a leader.": "Los servicios y nodos, los chequeos superados, en aviso y críticos, y si los servidores tienen líder.",
+    "The token may read no service or node in Consul.": "El token no puede leer ningún servicio ni nodo en Consul.",
+    "The Consul servers have no leader.": "Los servidores de Consul no tienen líder.",
+    "Consul knows no service.": "Consul no conoce ningún servicio.",
+    "Every check is passing.": "Todos los chequeos se superan."
   },
   "labels": {
     "Private resources": "Recursos privados",
@@ -4213,6 +4226,9 @@
     "No new sessions": "Sin sesiones nuevas",
     "Up, not checked": "Activo, sin chequeo",
     "Active connections": "Conexiones activas",
-    "Dropped": "Descartadas"
+    "Dropped": "Descartadas",
+    "Leader": "Líder",
+    "Passing": "Superados",
+    "No checks": "Sin chequeos"
   }
 }

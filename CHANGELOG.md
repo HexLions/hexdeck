@@ -15,6 +15,8 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   server with its health check, from the statistics page. ⚠️ Beta.
 - **NGINX**: active connections, what they are doing, requests per second
   and dropped connections, from the stub_status page. ⚠️ Beta.
+- **Consul**: whether the servers have a leader, the services with their
+  health, and the checks that are failing. ⚠️ Beta.
 
 ## 0.37.0 (2026-11-16)
 

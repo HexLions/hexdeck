@@ -1,0 +1,121 @@
+{
+  "leader": "192.168.1.20:8300",
+  "services": {
+    "api": [],
+    "consul": [],
+    "web": [
+      "http",
+      "v2"
+    ],
+    "worker": []
+  },
+  "nodes": [
+    {
+      "ID": "999a521c-8acd-63dc-bb70-f753f26b25bc",
+      "Node": "nas-1",
+      "Address": "192.168.1.20",
+      "Datacenter": "home",
+      "TaggedAddresses": null,
+      "Meta": {
+        "consul-version": "2.1.0"
+      },
+      "CreateIndex": 16,
+      "ModifyIndex": 16
+    }
+  ],
+  "checks": [
+    {
+      "Node": "nas-1",
+      "CheckID": "serfHealth",
+      "Name": "Serf Health Status",
+      "Status": "passing",
+      "Notes": "",
+      "Output": "Agent alive and reachable",
+      "ServiceID": "",
+      "ServiceName": "",
+      "ServiceTags": [],
+      "Type": "",
+      "Interval": "",
+      "Timeout": "",
+      "ExposedPort": 0,
+      "Definition": {},
+      "CreateIndex": 16,
+      "ModifyIndex": 16
+    },
+    {
+      "Node": "nas-1",
+      "CheckID": "service:api-1",
+      "Name": "Service 'api' check",
+      "Status": "critical",
+      "Notes": "",
+      "Output": "",
+      "ServiceID": "api-1",
+      "ServiceName": "api",
+      "ServiceTags": [],
+      "Type": "tcp",
+      "Interval": "2s",
+      "Timeout": "",
+      "ExposedPort": 0,
+      "Definition": {},
+      "CreateIndex": 25,
+      "ModifyIndex": 25
+    },
+    {
+      "Node": "nas-1",
+      "CheckID": "service:api-2",
+      "Name": "Service 'api' check",
+      "Status": "passing",
+      "Notes": "",
+      "Output": "HTTP GET http://192.168.1.20:8080/: 200 OK Output: <!DOCTYPE HTML>\n<html lang=\"en\">\n<head>\n<title>Directory listing for /</title>\n</head>\n</html>\n",
+      "ServiceID": "api-2",
+      "ServiceName": "api",
+      "ServiceTags": [],
+      "Type": "http",
+      "Interval": "2s",
+      "Timeout": "",
+      "ExposedPort": 0,
+      "Definition": {},
+      "CreateIndex": 28,
+      "ModifyIndex": 32
+    },
+    {
+      "Node": "nas-1",
+      "CheckID": "service:web-1",
+      "Name": "Service 'web' check",
+      "Status": "passing",
+      "Notes": "",
+      "Output": "HTTP GET http://192.168.1.20:8080/: 200 OK Output: <!DOCTYPE HTML>\n<html lang=\"en\">\n<head>\n<title>Directory listing for /</title>\n</head>\n</html>\n",
+      "ServiceID": "web-1",
+      "ServiceName": "web",
+      "ServiceTags": [
+        "http",
+        "v2"
+      ],
+      "Type": "http",
+      "Interval": "2s",
+      "Timeout": "",
+      "ExposedPort": 0,
+      "Definition": {},
+      "CreateIndex": 24,
+      "ModifyIndex": 31
+    },
+    {
+      "Node": "nas-1",
+      "CheckID": "worker-ttl",
+      "Name": "Service 'worker' check",
+      "Status": "warning",
+      "Notes": "",
+      "Output": "queue backing up",
+      "ServiceID": "worker-1",
+      "ServiceName": "worker",
+      "ServiceTags": [],
+      "Type": "ttl",
+      "Interval": "",
+      "Timeout": "",
+      "ExposedPort": 0,
+      "Definition": {},
+      "CreateIndex": 26,
+      "ModifyIndex": 27
+    }
+  ]
+}

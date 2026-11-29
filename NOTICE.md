@@ -684,6 +684,14 @@ Updated at every milestone.
   cache, never closer than ten seconds, so two cards on one kept answer do
   not read as zero. Checked against nginx 1.26.3 from Debian 13 running
   locally, with requests held open, a reload and a refusing `allow`.
+- **Consul without its internal UI endpoints.** The catalog and
+  `/v1/health/state/any`, every check in one call, instead of the
+  `/v1/internal/ui/` routes its own interface uses, which carry no
+  promise. A token that may read nothing is answered with empty lists and a
+  header saying so; the cards read the header rather than show an empty,
+  healthy datacenter. Checked against Consul 2.1.0 in dev mode running
+  locally, with ACLs on, a failing, a warning and a passing check, and three
+  kinds of token.
 - **The relationship with upstream, as upstream wants it.** DerKezorm said on
   [nexdeck#30](https://github.com/DerKezorm/nexdeck/issues/30) that nexdeck
   stays a solo project and takes no pull requests for adapters or engine work,
