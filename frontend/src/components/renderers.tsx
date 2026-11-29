@@ -33,6 +33,7 @@ import type { TFunction } from 'i18next'
 import { fileUrl, get, mediaUrl, patch, post } from '../api/client'
 import { addItem, addMilestone, createProject, deleteItem, listProjects, orderItems, patchItem, patchMilestone, type ProjectView } from '../api/projects'
 import { tLabel } from '../i18n/texts'
+import { curveColour } from '../lib/curveColour'
 import { formatValue, timeAgo } from '../lib/format'
 import { safeUrl } from '../lib/safeUrl'
 import type { Action, Saveable, Secondary, Status, WidgetData, WidgetView } from '../lib/types'
@@ -40,6 +41,7 @@ import { AskCard } from './AskCard'
 import { ButtonCard } from './ButtonCard'
 import { ChartHover } from './ChartHover'
 import { GroupCard, TabsCard } from './GroupCards'
+import { TimelineHover } from './TimelineHover'
 import { HeadingCard } from './HeadingCard'
 import { TopologyCard } from './TopologyCard'
 import { FlowCard } from './FlowCard'
@@ -116,6 +118,17 @@ function AttentionCard(props: RenderProps) {
   )
 }
 
+/** A checklist or pinned notes (nexnotes); loaded only when a board has one. */
+const LazyChecklistCard = lazy(() => import('./ChecklistCard').then((module) => ({ default: module.ChecklistCard })))
+
+function ChecklistCard(props: RenderProps) {
+  return (
+    <Suspense fallback={<div className="flex-1" />}>
+      <LazyChecklistCard {...props} />
+    </Suspense>
+  )
+}
+
 /** The chronicle's two cards load only when a board has one. */
 const LazyChronicleCard = lazy(() => import('./ChronicleCards').then((module) => ({ default: module.ChronicleCard })))
 const LazyReportCard = lazy(() => import('./ChronicleCards').then((module) => ({ default: module.ReportCard })))
@@ -186,6 +199,7 @@ const RENDERERS: Record<string, ComponentType<RenderProps>> = {
   wol: WolCard,
   player: PlayerCard,
   attention: AttentionCard,
+  checklist: ChecklistCard,
   chronicle: ChronicleCard,
   report: ReportCard,
 }
@@ -364,7 +378,7 @@ export function ValueCard({ data, series, onAction, canAct }: RenderProps) {
       )}
       <div className={`flex-1 flex flex-col ${wrap ? 'justify-center-safe' : 'justify-center'} px-3 min-h-0 relative`}>
         <div className={`num value-number ${wrap ? 'value-wrap leading-tight' : 'leading-none'} font-semibold tracking-tight rise`} data-wrap={wrap || undefined} key={String(primary?.value)}>
-          {formatValue(primary?.value)}
+          {formatValue(primary?.value, undefined, primary?.decimals)}
           {primary?.unit && <span className="text-sm text-muted font-medium ml-1.5">{primary.unit}</span>}
         </div>
         {primary?.label && <div className="text-[11px] text-muted mt-1.5 uppercase tracking-wide">{tLabel(primary.label)}</div>}
@@ -646,7 +660,7 @@ export function SegmentsCard(props: RenderProps) {
           className="min-w-0 max-h-[64px] w-auto h-full flex-shrink"
           style={{ aspectRatio: `${width + 2} / ${CELL.h + 2}` }}
           role="img"
-          aria-label={`${formatValue(value, primary?.unit)}`}
+          aria-label={`${formatValue(value, primary?.unit, primary?.decimals)}`}
         >
           {/* A slant, as the displays have. */}
           <g transform="skewX(-6) translate(2 0)">
@@ -928,6 +942,11 @@ export function wordedSubtitle(item: Record<string, unknown>, t: (key: string, o
   return tLabel(text)
 }
 
+/** A row's own colour as `#rrggbb`, or nothing: only that form reaches a style, whatever a service sends. */
+function swatchOf(value: unknown): string {
+  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : ''
+}
+
 export function ListCard({ widget, data, onAction, canAct, series }: RenderProps) {
   const { t, i18n } = useTranslation()
   const items = data?.items ?? []
@@ -942,7 +961,7 @@ export function ListCard({ widget, data, onAction, canAct, series }: RenderProps
         // A total above its own rows, for a list whose rows add up to one
         // number: unread mail in all mailboxes, then each mailbox.
         <div className="px-3 pb-1.5 flex items-baseline gap-2" data-testid="list-headline">
-          <span className="num text-[26px] leading-none font-semibold tracking-tight">{formatValue(data.primary.value, data.primary.unit)}</span>
+          <span className="num text-[26px] leading-none font-semibold tracking-tight">{formatValue(data.primary.value, data.primary.unit, data.primary.decimals)}</span>
           {data.primary.label ? <span className="text-[11px] text-muted uppercase tracking-wide">{tLabel(data.primary.label)}</span> : null}
         </div>
       ) : null}
@@ -973,7 +992,11 @@ export function ListCard({ widget, data, onAction, canAct, series }: RenderProps
                   <img src={mediaUrl(widget.id, String(item.art))} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
                   <span className="dot absolute -right-0.5 -bottom-0.5 ring-2 ring-[var(--nd-card)]" data-status={status} />
                 </span>
-              ) : item.icon ? <ServiceIcon icon={String(item.icon)} size={18} /> : <span className="dot" data-status={item.emphasis ? 'accent' : status} />}
+              ) : item.icon ? <ServiceIcon icon={String(item.icon)} size={18} /> : swatchOf(item.swatch) ? (
+                // The colour of the thing itself (the filament on a spool), in place of the dot; how it stands is
+                // still said by its bar. Ringed, so white filament on a white card can be seen.
+                <span className="dot" data-swatch="" style={{ background: swatchOf(item.swatch), boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--nd-text) 30%, transparent)' }} />
+              ) : <span className="dot" data-status={item.emphasis ? 'accent' : status} />}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   {/* `emphasis` marks a row that wants attention without being
@@ -1710,6 +1733,16 @@ interface Line {
   label: string
   /** [seconds since the epoch, value]; a null value is a gap. */
   points: [number, number | null][]
+  /** A colour of its own, by name or #rrggbb (Prometheus' chart, #81); without one the line takes the card's next. */
+  colour?: string
+  /** The line's own unit, when the lines of a card measure different things. */
+  unit?: string
+}
+
+/** A threshold drawn across the chart as a dashed line, in the colour it turns the card. */
+interface Mark {
+  value: number
+  status: 'warn' | 'bad'
 }
 
 /**
@@ -1722,12 +1755,15 @@ interface Line {
  */
 export function TimelineCard({ data }: RenderProps) {
   const { t, i18n } = useTranslation()
-  const meta = (data?.meta ?? {}) as { shape?: string; unit?: string; lines?: Line[] }
+  const meta = (data?.meta ?? {}) as { shape?: string; unit?: string; lines?: Line[]; marks?: Mark[]; failed?: { label: string; error: string }[] }
   const lines = (meta.lines ?? []).filter((line) => line.points?.length)
   const values = lines.flatMap((line) => line.points.map(([, v]) => v)).filter((v): v is number => v !== null)
   if (!lines.length || !values.length) {
     return <Empty>{tLabel(String(data?.meta?.empty ?? '')) || t('card.nothing')}</Empty>
   }
+  const marks = (meta.marks ?? []).filter((mark) => typeof mark.value === 'number' && Number.isFinite(mark.value))
+  const failed = meta.failed ?? []
+  const colourOf = (line: Line, index: number) => curveColour(line.colour) ?? SLICE_COLOURS[index % SLICE_COLOURS.length]
   const times = lines.flatMap((line) => line.points.map(([at]) => at))
   const first = Math.min(...times)
   const last = Math.max(...times)
@@ -1735,20 +1771,31 @@ export function TimelineCard({ data }: RenderProps) {
   // ⚠️ From nought, not from the lowest reading. A line that starts at its own
   // minimum turns a 5% dip into a cliff, and this card exists to answer "is my
   // connection holding up", which is a question about the distance to zero.
-  const top = Math.max(...values) * 1.08 || 1
+  // Below nought only when a reading is: a rate of change can be negative.
+  // A threshold is part of the picture, so the scale reaches it.
+  const scaled = [...values, ...marks.map((mark) => mark.value)]
+  const highest = Math.max(...scaled)
+  const lowest = Math.min(0, ...scaled)
+  const top = highest > 0 ? highest * 1.08 : 0
+  const bottom = lowest < 0 ? lowest * 1.08 : 0
+  const height = top - bottom || 1
   const W = 100
   const H = 46
   const at = (time: number) => ((time - first) / span) * W
-  const up = (value: number) => H - (value / top) * H
+  const up = (value: number) => H - ((value - bottom) / height) * H
+  // A stretch of hours is told by the clock, one of days by the calendar.
+  const short = span <= 12 * 3600
   const bars = meta.shape === 'bars'
   const width = bars ? Math.max(0.6, (W / Math.max(1, lines[0].points.length)) * (lines.length > 1 ? 0.38 : 0.8)) : 0
   const when = (seconds: number) =>
-    new Date(seconds * 1000).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })
+    short
+      ? new Date(seconds * 1000).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })
+      : new Date(seconds * 1000).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })
 
   return (
     <div className="flex-1 flex flex-col min-h-0 px-3 pb-2.5">
       <div className="flex items-baseline gap-2">
-        <span className="num text-2xl font-semibold">{formatValue(data?.primary?.value, data?.primary?.unit ?? '')}</span>
+        <span className="num text-2xl font-semibold">{formatValue(data?.primary?.value, data?.primary?.unit ?? '', data?.primary?.decimals)}</span>
         {/* Named once. With several lines the legend below carries the names,
             and repeating the first one up here made the card say "Download"
             twice with nothing to tell the two apart. */}
@@ -1757,11 +1804,16 @@ export function TimelineCard({ data }: RenderProps) {
           {t('card.min')} {formatValue(Math.min(...values))} · {t('card.max')} {formatValue(Math.max(...values))}
         </span>
       </div>
-      <div className="flex-1 min-h-[40px] mt-1">
+      <div className="relative flex-1 min-h-[40px] mt-1">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="w-full h-full" role="img"
              aria-label={lines.map((line) => tLabel(line.label)).join(', ')}>
+          {marks.map((mark) => (
+            <line key={`${mark.status}-${mark.value}`} x1={0} x2={W} y1={up(mark.value)} y2={up(mark.value)} data-testid="timeline-mark"
+                  stroke={mark.status === 'bad' ? 'var(--nd-bad)' : 'var(--nd-warn)'} strokeWidth="1" strokeDasharray="3 3"
+                  vectorEffect="non-scaling-stroke" opacity={0.8} />
+          ))}
           {lines.map((line, index) => {
-            const colour = SLICE_COLOURS[index % SLICE_COLOURS.length]
+            const colour = colourOf(line, index)
             if (bars) {
               return line.points.map(([time, value], point) =>
                 value === null ? null : (
@@ -1797,12 +1849,27 @@ export function TimelineCard({ data }: RenderProps) {
             ))
           })}
         </svg>
+        <TimelineHover
+          lines={lines.map((line, index) => ({ key: line.key, label: tLabel(line.label), colour: colourOf(line, index), unit: line.unit ?? meta.unit ?? '', points: line.points }))}
+          first={first}
+          last={last}
+          down={(value) => (up(value) / H) * 100}
+          short={short}
+        />
       </div>
       <div className="flex items-center gap-x-3 gap-y-0.5 flex-wrap mt-0.5">
         {lines.map((line, index) => (
           <span key={line.key} className="flex items-center gap-1.5 text-[10px] text-muted">
-            <span className="rounded-full" style={{ width: 7, height: 7, background: SLICE_COLOURS[index % SLICE_COLOURS.length] }} />
+            <span className="rounded-full" style={{ width: 7, height: 7, background: colourOf(line, index) }} />
             {tLabel(line.label)}
+          </span>
+        ))}
+        {/* A query that failed keeps its place in the legend, struck through, with Prometheus' reason on hover. */}
+        {failed.map((one) => (
+          <span key={one.label} className="flex items-center gap-1 text-[10px] text-warn" title={one.error} data-testid="timeline-failed">
+            <span aria-hidden="true">!</span>
+            <span className="line-through">{one.label}</span>
+            <span className="sr-only">{one.error}</span>
           </span>
         ))}
         <span className="ml-auto num text-[10px] text-faint whitespace-nowrap">{when(first)} – {when(last)}</span>
@@ -1922,7 +1989,7 @@ export function RingCard({ data }: RenderProps) {
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="num text-lg font-semibold leading-none">
             {data?.primary?.value !== undefined && data?.primary?.value !== null
-              ? formatValue(data.primary.value, data.primary.unit ?? '')
+              ? formatValue(data.primary.value, data.primary.unit ?? '', data.primary.decimals)
               : formatValue(whole)}
           </span>
         </div>

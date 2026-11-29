@@ -14,6 +14,7 @@ UPSTREAM: dict[str, str] = {
     "alertmanager": "prometheus/alertmanager",
     "authentik": "goauthentik/authentik",
     "autobrr": "autobrr/autobrr",
+    "bambuddy": "maziggy/bambuddy",
     "bazarr": "morpheus65535/bazarr",
     "changedetection": "dgtlmoon/changedetection.io",
     "dawarich": "Freika/dawarich",

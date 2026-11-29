@@ -8,6 +8,29 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 ## Unreleased
 
 ### Added
+
+- **SMB sessions on TrueNAS.** The services card counts the open SMB
+  sessions, and a new SMB sessions card lists who is connected from which
+  machine and since when, one row per user and machine. TrueNAS 25.10 keeps
+  them private, so they are not asked there and the card says so in grey.
+  From nexdeck 1.9.0 and 1.9.2.
+- **Arcane 3.** The cards and buttons ask Arcane 3 the way it wants, and fall
+  back to Arcane 2. From nexdeck 1.9.0.
+- **nexnotes**, ⚠️ Beta: the pinned notes, and one note or checklist that is
+  ticked off right on the card. While nexnotes cannot be reached the card
+  keeps its last state with an amber line saying since when. From nexdeck
+  1.11.0.
+- **Home Assistant: several entities as one number** (sum, average, lowest,
+  highest, how many, how many on) and a history chart of several entities.
+  An entity card can be set to a number of decimals. From nexdeck 1.12.0.
+- **Prometheus: several queries on one chart**, up to six, over the last 30
+  minutes, 6 or 24 hours, read from `query_range` so the chart is full at
+  once, each curve with its own label, colour and unit, and the thresholds as
+  dashed lines. From nexdeck 1.12.0.
+- **Bambuddy**, ⚠️ Beta: what the Bambu Lab printers in Bambuddy are doing,
+  the spools in their AMS with the colour of each filament, and the print
+  queue. From nexdeck 1.12.0.
+- **The nexpaper deadlines card names a follow-up.** From nexdeck 1.9.0.
 - **NATS**: whether the server is healthy, its clients busiest first, and
   the JetStream streams with what their consumers still have to take.
   ⚠️ Beta.
@@ -17,6 +40,28 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   and dropped connections, from the stub_status page. ⚠️ Beta.
 - **Consul**: whether the servers have a leader, the services with their
   health, and the checks that are failing. ⚠️ Beta.
+
+### Fixed
+
+- **TrueNAS 24.10 over https connects.** It answers the current API's address
+  with a redirect to its web interface instead of 404; that redirect now means
+  "no current API", and the WebSocket no longer follows it. From nexdeck 1.9.1
+  and 1.9.3.
+- **The card sheet brings its question into sight.** With two connections of
+  a kind, the question which one, and any refusal, stood above the list where
+  whoever had scrolled down did not see them. From nexdeck 1.9.2.
+- **The JSON API card keeps its decimals**: 0.07 no longer reads 0.1. From
+  nexdeck 1.12.0.
+- **A refused or failed answer is not kept** in the few seconds' answer cache,
+  so the next read asks again. From nexdeck 1.12.0.
+- **The icons and the service worker are asked for again before use**, so an
+  installed web app picks up a new icon. From nexdeck 1.10.0.
+
+### Security
+
+- The picomatch advisory GHSA-fc5q-39xc-vjpf is accepted until the end of the
+  year: it reaches only the build and test tools, and no fixed release exists.
+  From nexdeck 1.9.0.
 
 ## 0.37.0 (2026-11-16)
 
