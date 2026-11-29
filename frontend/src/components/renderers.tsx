@@ -376,7 +376,7 @@ export function ValueCard({ data, series, onAction, canAct }: RenderProps) {
       )}
       <div className={`flex-1 flex flex-col ${wrap ? 'justify-center-safe' : 'justify-center'} px-3 min-h-0 relative`}>
         <div className={`num value-number ${wrap ? 'value-wrap leading-tight' : 'leading-none'} font-semibold tracking-tight rise`} data-wrap={wrap || undefined} key={String(primary?.value)}>
-          {formatValue(primary?.value)}
+          {formatValue(primary?.value, undefined, primary?.decimals)}
           {primary?.unit && <span className="text-sm text-muted font-medium ml-1.5">{primary.unit}</span>}
         </div>
         {primary?.label && <div className="text-[11px] text-muted mt-1.5 uppercase tracking-wide">{tLabel(primary.label)}</div>}
@@ -658,7 +658,7 @@ export function SegmentsCard(props: RenderProps) {
           className="min-w-0 max-h-[64px] w-auto h-full flex-shrink"
           style={{ aspectRatio: `${width + 2} / ${CELL.h + 2}` }}
           role="img"
-          aria-label={`${formatValue(value, primary?.unit)}`}
+          aria-label={`${formatValue(value, primary?.unit, primary?.decimals)}`}
         >
           {/* A slant, as the displays have. */}
           <g transform="skewX(-6) translate(2 0)">
@@ -954,7 +954,7 @@ export function ListCard({ widget, data, onAction, canAct, series }: RenderProps
         // A total above its own rows, for a list whose rows add up to one
         // number: unread mail in all mailboxes, then each mailbox.
         <div className="px-3 pb-1.5 flex items-baseline gap-2" data-testid="list-headline">
-          <span className="num text-[26px] leading-none font-semibold tracking-tight">{formatValue(data.primary.value, data.primary.unit)}</span>
+          <span className="num text-[26px] leading-none font-semibold tracking-tight">{formatValue(data.primary.value, data.primary.unit, data.primary.decimals)}</span>
           {data.primary.label ? <span className="text-[11px] text-muted uppercase tracking-wide">{tLabel(data.primary.label)}</span> : null}
         </div>
       ) : null}
@@ -1760,7 +1760,7 @@ export function TimelineCard({ data }: RenderProps) {
   return (
     <div className="flex-1 flex flex-col min-h-0 px-3 pb-2.5">
       <div className="flex items-baseline gap-2">
-        <span className="num text-2xl font-semibold">{formatValue(data?.primary?.value, data?.primary?.unit ?? '')}</span>
+        <span className="num text-2xl font-semibold">{formatValue(data?.primary?.value, data?.primary?.unit ?? '', data?.primary?.decimals)}</span>
         {/* Named once. With several lines the legend below carries the names,
             and repeating the first one up here made the card say "Download"
             twice with nothing to tell the two apart. */}
@@ -1934,7 +1934,7 @@ export function RingCard({ data }: RenderProps) {
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="num text-lg font-semibold leading-none">
             {data?.primary?.value !== undefined && data?.primary?.value !== null
-              ? formatValue(data.primary.value, data.primary.unit ?? '')
+              ? formatValue(data.primary.value, data.primary.unit ?? '', data.primary.decimals)
               : formatValue(whole)}
           </span>
         </div>
