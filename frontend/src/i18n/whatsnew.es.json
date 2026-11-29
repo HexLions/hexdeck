@@ -537,6 +537,32 @@
         "Un SAI que indica 0 W con carga muestra la potencia calculada a partir de la carga.",
         "nextasks sale de la beta."
       ]
+    },
+    "0.38.0": {
+      "lead": "HexDeck 0.38.0: cinco servicios nuevos, quién está conectado a tu TrueNAS por SMB, y gráficos con varias consultas de Prometheus.",
+      "sections": [
+        {
+          "title": "Cinco servicios nuevos",
+          "body": "NATS, HAProxy, NGINX y Consul, cada uno probado contra el servicio real, y Pi-PaaS para las apps de una Raspberry Pi, con un botón de reinicio apagado hasta que lo enciendas.",
+          "path": "Sistema > Conexiones"
+        },
+        {
+          "title": "TrueNAS: sesiones SMB",
+          "body": "La tarjeta de servicios cuenta las sesiones SMB abiertas, y una tarjeta nueva muestra quién está conectado, desde qué máquina y desde cuándo. TrueNAS 25.10 se las guarda, y la tarjeta lo dice en gris. TrueNAS 24.10 por https ahora conecta.",
+          "path": "Sistema > Conexiones"
+        },
+        {
+          "title": "Desde nexdeck 1.12.0",
+          "body": "nexnotes con una checklist que se marca en la tarjeta, Bambuddy para impresoras Bambu Lab, entidades de Home Assistant sumadas en un número o dibujadas en el tiempo, Prometheus con hasta seis consultas en un gráfico, y Arcane 3.",
+          "path": "Sistema > Conexiones"
+        }
+      ],
+      "smallTitle": "Cosas más pequeñas",
+      "small": [
+        "Una tarjeta de Home Assistant o JSON API muestra los decimales configurados: 0,07 ya no se lee 0,1.",
+        "La conexión a elegir en el panel de tarjetas, y un rechazo, aparecen a la vista aunque hubieras bajado.",
+        "i18next pasa a 26.7.2 por GHSA-6jcc-5g8w-32mx."
+      ]
     }
   }
 }

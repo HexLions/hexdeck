@@ -1307,6 +1307,32 @@
         "A UPS that reports 0 W beside a load shows the power worked out from the load.",
         "nextasks is out of beta."
       ]
+    },
+    "0.38.0": {
+      "lead": "HexDeck 0.38.0: five new services, who is on your TrueNAS over SMB, and charts of several Prometheus queries.",
+      "sections": [
+        {
+          "title": "Five new services",
+          "body": "NATS, HAProxy, NGINX and Consul, each checked against the real thing, and Pi-PaaS for the apps on a Raspberry Pi, with a restart button that is off until you switch it on.",
+          "path": "System > Connections"
+        },
+        {
+          "title": "TrueNAS: SMB sessions",
+          "body": "The services card counts the open SMB sessions, and a new card lists who is connected from which machine and since when. TrueNAS 25.10 keeps them private, and the card says so in grey. TrueNAS 24.10 over https connects now.",
+          "path": "System > Connections"
+        },
+        {
+          "title": "From nexdeck 1.12.0",
+          "body": "nexnotes with a checklist ticked off on the card, Bambuddy for Bambu Lab printers, Home Assistant entities summed into one number or drawn over time, Prometheus with up to six queries on one chart, and Arcane 3.",
+          "path": "System > Connections"
+        }
+      ],
+      "smallTitle": "Smaller things",
+      "small": [
+        "A Home Assistant or JSON API card shows the decimals it was set to: 0.07 no longer reads 0.1.",
+        "The connection to pick in the card sheet, and any refusal, come into sight even when you had scrolled down.",
+        "i18next moves to 26.7.2 for GHSA-6jcc-5g8w-32mx."
+      ]
     }
   }
 }
