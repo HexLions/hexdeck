@@ -107,7 +107,8 @@ function NoteList(props: RenderProps & { name: string }) {
   const press = (id: string, checked: boolean, action: Action) => {
     if (!onAction || id in pressed) return
     setPressed((now) => ({ ...now, [id]: !checked }))
-    const pending = onAction(action)
+    // HexDeck's onAction returns nothing; a promise, should one come, is waited for.
+    const pending: unknown = onAction(action)
     const release = () => {
       timers.current.push(window.setTimeout(() => setPressed((now) => {
         const rest = { ...now }
@@ -115,7 +116,7 @@ function NoteList(props: RenderProps & { name: string }) {
         return rest
       }), HOLD_MS))
     }
-    if (pending) pending.then(release, release)
+    if (pending instanceof Promise) pending.then(release, release)
     else release()
   }
 
