@@ -2484,7 +2484,6 @@
     "Link speed": "Velocità del collegamento",
     "Services": "Servizi",
     "Show services that are switched off": "Mostra anche i servizi disattivati",
-    "The services that start with TrueNAS, such as SMB, NFS and SSH, and whether they run. Needs TrueNAS 25.04 or later.": "I servizi che partono con TrueNAS, come SMB, NFS e SSH, e se sono in esecuzione. Richiede TrueNAS 25.04 o successivo.",
     "Virtual machines and containers with their state. Needs TrueNAS 25.04 or later.": "Macchine virtuali e container con il loro stato. Richiede TrueNAS 25.04 o successivo.",
     "A backup task failed": "Un'attività di backup non è riuscita",
     "A disk is running hot": "Un disco si sta scaldando",
@@ -2782,7 +2781,11 @@
     "RackTemp makes its own certificate on first start.": "RackTemp crea il proprio certificato al primo avvio.",
     "Sensor": "Sensore",
     "The address of the RackTemp server, with https and its port.": "L'indirizzo del server RackTemp, con https e la sua porta.",
-    "The temperature and humidity of every RackTemp sensor, against the limits set for it.": "Temperatura e umidità di ogni sensore RackTemp, rispetto ai limiti impostati."
+    "The temperature and humidity of every RackTemp sensor, against the limits set for it.": "Temperatura e umidità di ogni sensore RackTemp, rispetto ai limiti impostati.",
+    "The services that start with TrueNAS, such as SMB, NFS and SSH, whether they run, and how many SMB sessions are open. Needs TrueNAS 25.04 or later; TrueNAS 25.10 does not tell the sessions.": "I servizi che partono con TrueNAS, come SMB, NFS e SSH, se sono in esecuzione e quante sessioni SMB sono aperte. Richiede TrueNAS 25.04 o successivo; TrueNAS 25.10 non indica le sessioni.",
+    "SMB sessions": "Sessioni SMB",
+    "Who is connected over SMB: the user, the machine and for how long. Needs TrueNAS 25.04, or 26 or later; TrueNAS 25.10 does not tell the sessions.": "Chi è connesso via SMB: l'utente, la macchina e da quanto tempo. Richiede TrueNAS 25.04, oppure 26 o successivo; TrueNAS 25.10 non comunica le sessioni.",
+    "TrueNAS 25.10 keeps the SMB sessions to itself. They show from TrueNAS 26 on.": "TrueNAS 25.10 tiene per sé le sessioni SMB. Compaiono da TrueNAS 26 in poi."
   },
   "labels": {
     "Jobs": "Job",
@@ -4173,6 +4176,7 @@
     "Last reading": "Ultima lettura",
     "Limits": "Limiti",
     "No reading yet": "Ancora nessuna lettura",
-    "Follow up": "Da rivedere"
+    "Follow up": "Da rivedere",
+    "SMB sessions": "Sessioni SMB"
   }
 }
