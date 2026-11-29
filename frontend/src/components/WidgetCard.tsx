@@ -162,7 +162,9 @@ export function WidgetCard({ widget, data, series, editing, canAct, canEdit, onA
   // A failed fetch is an error state of its own: red, with the server's reason.
   // The server names the reason by code; other languages translate the code,
   // English shows the server's own sentence with its specifics.
-  const failed = Boolean(data?.error)
+  // A card that keeps its last state while its service cannot be reached (``meta.offline``, a checklist on a
+  // kitchen wall) says so itself, in a quiet line; the red cover would hide the very list it keeps.
+  const failed = Boolean(data?.error) && data?.meta?.offline !== true
   // With findings switched off, the card keeps its numbers and drops the alarm:
   // a Findings card next to it says what is wrong, once instead of on every card.
   // ⚠️ Switched on, not switched off. A card that shouts by default
@@ -172,7 +174,10 @@ export function WidgetCard({ widget, data, series, editing, canAct, canEdit, onA
   // The attention card is the exception: saying what is yellow and red is all it is for.
   const showFindings = widget.options?.show_findings === true || widget.kind === 'core.problems'
   const reported = data?.status ?? 'unknown'
-  const status = failed ? 'bad' : !showFindings && (reported === 'warn' || reported === 'bad') ? 'ok' : reported
+  // A card that keeps its last state while its service is away (``meta.offline``) is yellow, as its line says:
+  // the list on it is still right as of then, and a red one would call it broken.
+  const offline = Boolean(data?.error) && data?.meta?.offline === true
+  const status = failed ? 'bad' : offline ? 'warn' : !showFindings && (reported === 'warn' || reported === 'bad') ? 'ok' : reported
   const errorCode = String(data?.meta?.code ?? '')
   const errorText = failed ? (i18n.language.split('-')[0] === 'en' ? String(data?.error) : t(`errors.widget.${errorCode}`, { defaultValue: String(data?.error) })) : ''
   // ⚠️ data?.link comes from the service, not from the operator. A

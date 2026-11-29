@@ -49,7 +49,9 @@
       "nexpulse_source_off": "This source is turned off in nexpulse. Turn it on there, or pick another source in the card's settings.",
       "nexpulse_source_unknown": "nexpulse does not know this source. Pick another one in the card's settings.",
       "nexpulse_bad_range": "nexpulse does not know this period. Pick another one in the card's settings."
-    }
+    },
+    "card": {},
+    "cardTerms": {}
   },
   "auth": {
     "username": "User name",
@@ -104,7 +106,8 @@
       "stale": "This link is used up or too old. Ask for a new one on the sign-in page.",
       "toSignIn": "To the sign-in page"
     },
-    "continueAs": "Continue as {{name}} without a password"
+    "continueAs": "Continue as {{name}} without a password",
+    "home": {}
   },
   "setup": {
     "step": {
@@ -282,7 +285,15 @@
         "confirmTitle": "Un-enrol Synology trusted device?",
         "confirmBody": "HexDeck forgets its trusted-device credential and signs in anew. Address, user name and password stay. Enrolling again needs a new six-digit code.",
         "confirm": "Un-enrol"
-      }
+      },
+      "list": {
+        "filter": {}
+      },
+      "demoRow": {},
+      "catalog": {},
+      "found": {},
+      "testCode": {},
+      "testHint": {}
     },
     "users": {
       "title": "Users",
@@ -386,7 +397,7 @@
       "themeHelp": "The colours of the whole interface, in both brightnesses. Pick one of the bundled palettes, or paste a theme somebody shared; export yours to share it.",
       "themeShipped": "HexDeck",
       "themeCustom": "Own theme",
-      "themePaste": "Paste a theme as JSON",
+      "themePaste": {},
       "themeImport": "Import",
       "themeExport": "Export",
       "themeImported": "Theme \"{{name}}\" taken over; save to keep it.",
@@ -420,7 +431,21 @@
         "rose": "Rose",
         "sky": "Sky",
         "slate": "Slate"
-      }
+      },
+      "brightness": {},
+      "tokens": {},
+      "cardStyle": {},
+      "looks": {},
+      "editor": {
+        "groups": {}
+      },
+      "retro": {
+        "status": {},
+        "icons": {},
+        "desk": {},
+        "type": {}
+      },
+      "replacedPart": {}
     },
     "journal": {
       "title": "Log level",
@@ -556,6 +581,13 @@
       "at": "Time of the daily report",
       "goesAt": "The daily report goes out at {{time}}.",
       "saved": "The daily report goes out at {{time}} from now on."
+    },
+    "home": {
+      "how": {}
+    },
+    "addressBar": {},
+    "skins": {
+      "origin": {}
     }
   },
   "menu": {
@@ -781,7 +813,9 @@
     "moved_one": "{{count}} card moved to {{page}}.",
     "moved_other": "{{count}} cards moved to {{page}}.",
     "copied_one": "{{count}} card copied to {{page}}.",
-    "copied_other": "{{count}} cards copied to {{page}}."
+    "copied_other": "{{count}} cards copied to {{page}}.",
+    "backgrounds": {},
+    "number": {}
   },
   "widget": {
     "size": "Size",
@@ -890,7 +924,12 @@
     "copyTo": "Copy to…",
     "copyHere": "Duplicate here",
     "hideOnPhone": "Hide on a phone",
-    "hideOnPhoneHelp": "On a phone this card is left out, so the board stays short. In edit mode it is shown, to be found again."
+    "hideOnPhoneHelp": "On a phone this card is left out, so the board stays short. In edit mode it is shown, to be found again.",
+    "look": {
+      "effects": {},
+      "colours": {}
+    },
+    "phone": {}
   },
   "library": {
     "title": "Add a widget",
@@ -1191,7 +1230,8 @@
     "rangeDays": "{{count}} d",
     "rangeYear": "1 y",
     "lowHigh": "{{low}} to {{high}}",
-    "collectingLong": "Collecting. The first hours appear after an hour, the first days after midnight."
+    "collectingLong": "Collecting. The first hours appear after an hour, the first days after midnight.",
+    "note": {}
   },
   "player": {
     "title": "Music",
@@ -1615,5 +1655,138 @@
   "diagnosis": {
     "why": "Why?",
     "whyOf": "Why is {{name}} red or yellow?"
+  },
+  "arrange": {},
+  "imports": {
+    "sources": {},
+    "defaultName": {},
+    "arrangements": {}
+  },
+  "nexcrate": {},
+  "demoLeave": {},
+  "showcase": {},
+  "picture": {
+    "frames": {}
+  },
+  "signIn": {},
+  "keyFactor": {},
+  "topology": {
+    "problems": {},
+    "hints": {},
+    "facts": {},
+    "ago": {},
+    "span": {}
+  },
+  "homePage": {
+    "problems": {},
+    "hints": {},
+    "climateStyles": {},
+    "modes": {},
+    "actions": {},
+    "presets": {},
+    "climateProblems": {},
+    "styles": {},
+    "switchProblems": {},
+    "stats": {
+      "perStep": {},
+      "latest": {},
+      "styles": {},
+      "periods": {}
+    },
+    "history": {},
+    "sensors": {
+      "contactStyles": {},
+      "contactsStyles": {},
+      "readingStyles": {},
+      "checks": {},
+      "coverStyles": {},
+      "sceneStyles": {},
+      "switchStyles": {}
+    },
+    "covers": {
+      "cardStyles": {},
+      "problems": {}
+    },
+    "scenes": {
+      "cardStyles": {},
+      "colours": {}
+    },
+    "switches": {
+      "cardStyles": {},
+      "problems": {}
+    }
+  },
+  "holding": {},
+  "assistant": {
+    "fact": {}
+  },
+  "weather": {
+    "pollenKinds": {},
+    "level": {}
+  },
+  "calendar": {},
+  "cards": {
+    "tabs": {},
+    "col": {},
+    "form": {},
+    "integrations": {},
+    "exchange": {
+      "errors": {},
+      "board": {
+        "report": {}
+      }
+    },
+    "shop": {
+      "problem": {
+        "github_unreachable": {},
+        "github_rejected": {},
+        "github_rate_limited": {},
+        "catalog_invalid": {},
+        "catalog_empty": {},
+        "other": {}
+      },
+      "class": {},
+      "type": {},
+      "category": {},
+      "sort": {},
+      "thumb": {},
+      "facts": {},
+      "sections": {},
+      "install": {},
+      "errors": {},
+      "place": {},
+      "update": {
+        "errors": {},
+        "flag": {}
+      },
+      "claimPart": {},
+      "skinUpdate": {}
+    },
+    "share": {
+      "kind": {},
+      "mode": {},
+      "daily": {},
+      "problem": {},
+      "realValues": {},
+      "categories": {},
+      "signIn": {},
+      "offline": {},
+      "done": {},
+      "errors": {},
+      "submissions": {
+        "state": {},
+        "level": {}
+      },
+      "resend": {}
+    }
+  },
+  "checklist": {
+    "progress": "{{done}} of {{total}}",
+    "more": "+{{count}} more",
+    "offline": "{{name}} cannot be reached right now · as of {{time}}",
+    "from": "from {{name}}",
+    "tick": "Tick off {{text}}",
+    "untick": "Open {{text}} again",
+    "untitled": "Untitled note"
   }
 }

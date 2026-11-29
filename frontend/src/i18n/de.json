@@ -49,7 +49,9 @@
       "nexpulse_source_off": "Diese Quelle ist in nexpulse abgeschaltet. Schalte sie dort ein oder wähle in den Karteneinstellungen eine andere Quelle.",
       "nexpulse_source_unknown": "nexpulse kennt diese Quelle nicht. Wähle in den Karteneinstellungen eine andere.",
       "nexpulse_bad_range": "nexpulse kennt diesen Zeitraum nicht. Wähle in den Karteneinstellungen einen anderen."
-    }
+    },
+    "card": {},
+    "cardTerms": {}
   },
   "auth": {
     "username": "Benutzername",
@@ -104,7 +106,8 @@
       "stale": "Dieser Link ist verbraucht oder zu alt. Auf der Anmeldeseite einen neuen anfordern.",
       "toSignIn": "Zur Anmeldung"
     },
-    "continueAs": "Ohne Passwort als {{name}} weiter"
+    "continueAs": "Ohne Passwort als {{name}} weiter",
+    "home": {}
   },
   "setup": {
     "step": {
@@ -282,7 +285,15 @@
         "confirmTitle": "Vertrauenswürdiges Gerät bei Synology entfernen?",
         "confirmBody": "HexDeck vergisst seinen Geräteschlüssel und meldet sich neu an. Adresse, Benutzername und Passwort bleiben. Ein neuer Eintrag braucht einen neuen sechsstelligen Code.",
         "confirm": "Entfernen"
-      }
+      },
+      "list": {
+        "filter": {}
+      },
+      "demoRow": {},
+      "catalog": {},
+      "found": {},
+      "testCode": {},
+      "testHint": {}
     },
     "users": {
       "title": "Benutzer",
@@ -386,7 +397,7 @@
       "themeHelp": "Die Farben der ganzen Oberfläche, in beiden Helligkeiten. Wähle eine der mitgelieferten Paletten oder füge ein geteiltes Thema ein; exportiere deins, um es zu teilen.",
       "themeShipped": "HexDeck",
       "themeCustom": "Eigenes Thema",
-      "themePaste": "Ein Thema als JSON einfügen",
+      "themePaste": {},
       "themeImport": "Importieren",
       "themeExport": "Exportieren",
       "themeImported": "Thema „{{name}}“ übernommen; speichern, um es zu behalten.",
@@ -420,7 +431,21 @@
         "rose": "Rosé",
         "sky": "Himmel",
         "slate": "Schiefer"
-      }
+      },
+      "brightness": {},
+      "tokens": {},
+      "cardStyle": {},
+      "looks": {},
+      "editor": {
+        "groups": {}
+      },
+      "retro": {
+        "status": {},
+        "icons": {},
+        "desk": {},
+        "type": {}
+      },
+      "replacedPart": {}
     },
     "journal": {
       "title": "Protokollstufe",
@@ -556,6 +581,13 @@
       "at": "Uhrzeit des Tagesberichts",
       "goesAt": "Der Tagesbericht kommt um {{time}}.",
       "saved": "Der Tagesbericht kommt ab jetzt um {{time}}."
+    },
+    "home": {
+      "how": {}
+    },
+    "addressBar": {},
+    "skins": {
+      "origin": {}
     }
   },
   "menu": {
@@ -781,7 +813,9 @@
     "moved_one": "{{count}} Karte nach {{page}} verschoben.",
     "moved_other": "{{count}} Karten nach {{page}} verschoben.",
     "copied_one": "{{count}} Karte nach {{page}} kopiert.",
-    "copied_other": "{{count}} Karten nach {{page}} kopiert."
+    "copied_other": "{{count}} Karten nach {{page}} kopiert.",
+    "backgrounds": {},
+    "number": {}
   },
   "widget": {
     "size": "Größe",
@@ -890,7 +924,12 @@
     "copyTo": "Kopieren nach…",
     "copyHere": "Hier duplizieren",
     "hideOnPhone": "Auf dem Handy ausblenden",
-    "hideOnPhoneHelp": "Auf dem Handy fehlt diese Karte, damit das Board kurz bleibt. Im Bearbeitungsmodus wird sie gezeigt, damit man sie wiederfindet."
+    "hideOnPhoneHelp": "Auf dem Handy fehlt diese Karte, damit das Board kurz bleibt. Im Bearbeitungsmodus wird sie gezeigt, damit man sie wiederfindet.",
+    "look": {
+      "effects": {},
+      "colours": {}
+    },
+    "phone": {}
   },
   "library": {
     "title": "Widget hinzufügen",
@@ -1191,7 +1230,8 @@
     "rangeDays": "{{count}} T",
     "rangeYear": "1 J",
     "lowHigh": "{{low}} bis {{high}}",
-    "collectingLong": "Wird gesammelt. Die ersten Stunden erscheinen nach einer Stunde, die ersten Tage nach Mitternacht."
+    "collectingLong": "Wird gesammelt. Die ersten Stunden erscheinen nach einer Stunde, die ersten Tage nach Mitternacht.",
+    "note": {}
   },
   "player": {
     "title": "Musik",
@@ -1615,5 +1655,138 @@
   "diagnosis": {
     "why": "Warum?",
     "whyOf": "Warum ist {{name}} rot oder gelb?"
+  },
+  "arrange": {},
+  "imports": {
+    "sources": {},
+    "defaultName": {},
+    "arrangements": {}
+  },
+  "nexcrate": {},
+  "demoLeave": {},
+  "showcase": {},
+  "picture": {
+    "frames": {}
+  },
+  "signIn": {},
+  "keyFactor": {},
+  "topology": {
+    "problems": {},
+    "hints": {},
+    "facts": {},
+    "ago": {},
+    "span": {}
+  },
+  "homePage": {
+    "problems": {},
+    "hints": {},
+    "climateStyles": {},
+    "modes": {},
+    "actions": {},
+    "presets": {},
+    "climateProblems": {},
+    "styles": {},
+    "switchProblems": {},
+    "stats": {
+      "perStep": {},
+      "latest": {},
+      "styles": {},
+      "periods": {}
+    },
+    "history": {},
+    "sensors": {
+      "contactStyles": {},
+      "contactsStyles": {},
+      "readingStyles": {},
+      "checks": {},
+      "coverStyles": {},
+      "sceneStyles": {},
+      "switchStyles": {}
+    },
+    "covers": {
+      "cardStyles": {},
+      "problems": {}
+    },
+    "scenes": {
+      "cardStyles": {},
+      "colours": {}
+    },
+    "switches": {
+      "cardStyles": {},
+      "problems": {}
+    }
+  },
+  "holding": {},
+  "assistant": {
+    "fact": {}
+  },
+  "weather": {
+    "pollenKinds": {},
+    "level": {}
+  },
+  "calendar": {},
+  "cards": {
+    "tabs": {},
+    "col": {},
+    "form": {},
+    "integrations": {},
+    "exchange": {
+      "errors": {},
+      "board": {
+        "report": {}
+      }
+    },
+    "shop": {
+      "problem": {
+        "github_unreachable": {},
+        "github_rejected": {},
+        "github_rate_limited": {},
+        "catalog_invalid": {},
+        "catalog_empty": {},
+        "other": {}
+      },
+      "class": {},
+      "type": {},
+      "category": {},
+      "sort": {},
+      "thumb": {},
+      "facts": {},
+      "sections": {},
+      "install": {},
+      "errors": {},
+      "place": {},
+      "update": {
+        "errors": {},
+        "flag": {}
+      },
+      "claimPart": {},
+      "skinUpdate": {}
+    },
+    "share": {
+      "kind": {},
+      "mode": {},
+      "daily": {},
+      "problem": {},
+      "realValues": {},
+      "categories": {},
+      "signIn": {},
+      "offline": {},
+      "done": {},
+      "errors": {},
+      "submissions": {
+        "state": {},
+        "level": {}
+      },
+      "resend": {}
+    }
+  },
+  "checklist": {
+    "progress": "{{done}} von {{total}}",
+    "more": "+{{count}} weitere",
+    "offline": "{{name}} gerade nicht erreichbar · Stand von {{time}}",
+    "from": "von {{name}}",
+    "tick": "{{text}} abhaken",
+    "untick": "{{text}} wieder öffnen",
+    "untitled": "Notiz ohne Titel"
   }
 }
