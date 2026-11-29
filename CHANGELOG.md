@@ -40,6 +40,9 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   and dropped connections, from the stub_status page. ⚠️ Beta.
 - **Consul**: whether the servers have a leader, the services with their
   health, and the checks that are failing. ⚠️ Beta.
+- **Pi-PaaS**: the apps on a Raspberry Pi running Pi-PaaS, which ones
+  crashed or stopped answering, the CPU temperature, and a button to
+  restart an app. Needs Pi-PaaS 1.2.0, not yet released. ⚠️ Beta.
 
 ### Fixed
 
