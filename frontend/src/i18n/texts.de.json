@@ -2828,7 +2828,11 @@
     "Every printer with its state, its job and how far the print has got.": "Jeder Drucker mit seinem Zustand, seinem Auftrag und wie weit der Druck ist.",
     "Print queue": "Druckwarteschlange",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Die Aufträge in Bambuddys Warteschlange in der Reihenfolge, in der sie starten, und die, die gerade drucken.",
-    "Empty shows the queue of every printer.": "Leer zeigt die Warteschlange aller Drucker."
+    "Empty shows the queue of every printer.": "Leer zeigt die Warteschlange aller Drucker.",
+    "Running low": "Zur Neige",
+    "Running low below (%)": "Zur Neige unter (%)",
+    "Calculate": "Umrechnen",
+    "Layer": "Schicht"
   },
   "labels": {
     "Jobs": "Jobs",
@@ -4166,7 +4170,7 @@
     "Open-Meteo has no forecast for these days.": "Open-Meteo hat für diese Tage keine Prognose.",
     "Job": "Auftrag",
     "Progress": "Fortschritt",
-    "Slicing": "Wird geslict",
+    "Slicing": "Slicen",
     "No filament is loaded in an AMS.": "In keinem AMS liegt Filament.",
     "Provisioning": "Wird eingerichtet",
     "Configuring": "Wird konfiguriert",
@@ -4250,7 +4254,6 @@
     "Count of those on or open": "Anzahl, die an oder offen sind",
     "Indoor": "Innen",
     "Outdoor": "Außen",
-    "Slicing": "Slicen",
     "Last print failed": "Letzter Druck fehlgeschlagen",
     "Last print stopped": "Letzter Druck angehalten",
     "Last print cancelled": "Letzter Druck abgebrochen",

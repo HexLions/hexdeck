@@ -2828,7 +2828,11 @@
     "Every printer with its state, its job and how far the print has got.": "Cada impresora con su estado, su trabajo y lo avanzada que va la impresión.",
     "Print queue": "Cola de impresión",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Los trabajos que esperan en la cola de Bambuddy, en el orden en que empezarán, y los que se imprimen ahora.",
-    "Empty shows the queue of every printer.": "Vacío muestra la cola de todas las impresoras."
+    "Empty shows the queue of every printer.": "Vacío muestra la cola de todas las impresoras.",
+    "Running low": "Se acaba",
+    "Running low below (%)": "Se acaba por debajo de (%)",
+    "Calculate": "Calcular",
+    "Layer": "Capa"
   },
   "labels": {
     "Private resources": "Recursos privados",
@@ -4250,7 +4254,6 @@
     "Count of those on or open": "Cuántas están encendidas o abiertas",
     "Indoor": "Interior",
     "Outdoor": "Exterior",
-    "Slicing": "Laminando",
     "Last print failed": "La última impresión falló",
     "Last print stopped": "La última impresión se detuvo",
     "Last print cancelled": "La última impresión se canceló",
