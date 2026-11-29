@@ -21,6 +21,8 @@ export function registerTexts(language: string, bundle: TextBundle): void {
 /** Phrases with numbers or sizes inside: the number stays, the words change. */
 const PATTERNS: Record<string, [RegExp, string][]> = {
   de: [
+    [/^(\d+)\/(\d+) servers up$/, '$1/$2 Server erreichbar'],
+    [/^(\d+) sessions$/, '$1 Sitzungen'],
     [/^(\d+) messages$/, '$1 Nachrichten'],
     [/^(\d+) consumers$/, '$1 Consumer'],
     [/^1 consumer$/, '1 Consumer'],
@@ -140,6 +142,8 @@ const PATTERNS: Record<string, [RegExp, string][]> = {
   // Kept inline like the other two rather than in a file of its own, so that
   // one list cannot drift out of the shape the others keep.
   es: [
+    [/^(\d+)\/(\d+) servers up$/, '$1/$2 servidores activos'],
+    [/^(\d+) sessions$/, '$1 sesiones'],
     [/^(\d+) consumers$/, '$1 consumidores'],
     [/^1 consumer$/, '1 consumidor'],
     [/^(\d+) subs$/, '$1 suscripciones'],
@@ -278,6 +282,8 @@ const PATTERNS: Record<string, [RegExp, string][]> = {
     [/^Disk in trouble: (.+)$/, 'Disco con problemas: $1'],
   ],
   it: [
+    [/^(\d+)\/(\d+) servers up$/, '$1/$2 server attivi'],
+    [/^(\d+) sessions$/, '$1 sessioni'],
     [/^(\d+) messages$/, '$1 messaggi'],
     [/^(\d+) consumers$/, '$1 consumer'],
     [/^1 consumer$/, '1 consumer'],

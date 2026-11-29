@@ -672,6 +672,12 @@ Updated at every milestone.
   against nats-server v2.15.3 running locally with two accounts, two named
   clients, two streams and a durable consumer, and a second server without
   JetStream.
+- **HAProxy's statistics page as CSV.** The same table the page shows,
+  with `;csv` after its address, parsed by its own first line of column
+  names, so a column HAProxy adds later shifts nothing. Only the first word
+  of a status counts (`UP 1/3`, `MAINT(via)`). Checked against HAProxy 3.0.11
+  from Debian 13 running locally, with a server put in maintenance over the
+  admin socket, an unreachable server and backup, and a wrong password.
 - **The relationship with upstream, as upstream wants it.** DerKezorm said on
   [nexdeck#30](https://github.com/DerKezorm/nexdeck/issues/30) that nexdeck
   stays a solo project and takes no pull requests for adapters or engine work,

@@ -11,6 +11,8 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 - **NATS**: whether the server is healthy, its clients busiest first, and
   the JetStream streams with what their consumers still have to take.
   ⚠️ Beta.
+- **HAProxy**: sessions and requests, which backends answer, and every
+  server with its health check, from the statistics page. ⚠️ Beta.
 
 ## 0.37.0 (2026-11-16)
 

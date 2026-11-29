@@ -2794,7 +2794,19 @@
     "Whether the server is healthy, how many clients are connected, the messages in and out since it started, and slow consumers.": "Ob der Server gesund ist, wie viele Clients verbunden sind, die Nachrichten rein und raus seit dem Start, und langsame Consumer.",
     "JetStream is not enabled on this server.": "JetStream ist auf diesem Server nicht eingeschaltet.",
     "No client is connected.": "Kein Client ist verbunden.",
-    "There is no stream yet.": "Es gibt noch keinen Stream."
+    "There is no stream yet.": "Es gibt noch keinen Stream.",
+    "Backends": "Backends",
+    "Every backend with how many of its servers are up, its sessions and its 5xx answers; down ones first.": "Jedes Backend mit der Zahl seiner erreichbaren Server, seinen Sitzungen und seinen 5xx-Antworten; ausgefallene zuerst.",
+    "Every server with its state, its last health check and since when; those not up first.": "Jeder Server mit seinem Zustand, seiner letzten Prüfung und seit wann; die nicht erreichbaren zuerst.",
+    "HAProxy from its statistics page: sessions and requests, which backends answer, and every server with its health check.": "HAProxy über seine Statistikseite: Sitzungen und Anfragen, welche Backends antworten, und jeder Server mit seiner Prüfung.",
+    "Only servers that are not up": "Nur Server, die nicht erreichbar sind",
+    "Sessions now, requests per second, how many backends answer, the servers down and the 5xx answers since the start.": "Sitzungen jetzt, Anfragen pro Sekunde, wie viele Backends antworten, die ausgefallenen Server und die 5xx-Antworten seit dem Start.",
+    "Stats page": "Statistikseite",
+    "The address of HAProxy's stats page as it opens in a browser, such as http://haproxy:8404/stats (stats uri).": "Die Adresse der Statistikseite von HAProxy, wie sie im Browser aufgeht, etwa http://haproxy:8404/stats (stats uri).",
+    "The user of stats auth, if the page asks for one.": "Der Benutzer von stats auth, falls die Seite einen verlangt.",
+    "HAProxy has no backend.": "HAProxy hat kein Backend.",
+    "HAProxy has no server.": "HAProxy hat keinen Server.",
+    "Every server is up.": "Alle Server sind erreichbar."
   },
   "labels": {
     "Jobs": "Jobs",
@@ -4187,6 +4199,14 @@
     "No reading yet": "Noch keine Messung",
     "Messages in": "Nachrichten rein",
     "Messages out": "Nachrichten raus",
-    "Slow consumers": "Langsame Consumer"
+    "Slow consumers": "Langsame Consumer",
+    "5xx": "5xx",
+    "Backends up": "Backends erreichbar",
+    "Requests/s": "Anfragen/s",
+    "Servers down": "Server ausgefallen",
+    "Maintenance": "Wartung",
+    "Draining": "Wird geleert",
+    "No new sessions": "Keine neuen Sitzungen",
+    "Up, not checked": "Erreichbar, ungeprüft"
   }
 }
