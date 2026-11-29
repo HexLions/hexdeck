@@ -5,6 +5,13 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
+## Unreleased
+
+### Added
+- **NATS**: whether the server is healthy, its clients busiest first, and
+  the JetStream streams with what their consumers still have to take.
+  ⚠️ Beta.
+
 ## 0.37.0 (2026-11-16)
 
 Eight new services, Synology with two-factor sign-in, and charts that name every line.

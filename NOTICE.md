@@ -665,6 +665,13 @@ Updated at every milestone.
   page, never from the per-sensor page that wants a key in the address.
   Checked against RackTemp 1.0.7 running locally with three sensors: one
   over its limit, one without limits and one that never reported.
+- **NATS from its monitoring port alone.** `/healthz`, `/varz`, `/connz`
+  and `/jsz`, read-only, never the client protocol. The counters run from
+  the server's start and are shown as such; a server without JetStream says
+  so with a 200, which the card reads as a fact, not a failure. Checked
+  against nats-server v2.15.3 running locally with two accounts, two named
+  clients, two streams and a durable consumer, and a second server without
+  JetStream.
 - **The relationship with upstream, as upstream wants it.** DerKezorm said on
   [nexdeck#30](https://github.com/DerKezorm/nexdeck/issues/30) that nexdeck
   stays a solo project and takes no pull requests for adapters or engine work,

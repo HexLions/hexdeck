@@ -1,0 +1,110 @@
+{
+  "server_id": "NBASUI4RMU4QTWEJJNEJVRMZRSM3FLN6KN2G6IUE7PSNBC74I5W3CBUT",
+  "server_name": "hub",
+  "version": "2.15.3",
+  "proto": 1,
+  "git_commit": "2a9066e",
+  "go": "go1.27.4",
+  "host": "0.0.0.0",
+  "port": 14222,
+  "auth_required": true,
+  "max_connections": 65536,
+  "ping_interval": 120000000000,
+  "ping_max": 2,
+  "http_host": "0.0.0.0",
+  "http_port": 18222,
+  "http_base_path": "",
+  "https_port": 0,
+  "auth_timeout": 2,
+  "max_control_line": 4096,
+  "max_payload": 1048576,
+  "max_pending": 67108864,
+  "cluster": {},
+  "gateway": {},
+  "leaf": {},
+  "mqtt": {},
+  "websocket": {},
+  "jetstream": {
+    "config": {
+      "max_memory": 9161527296,
+      "max_storage": 4557600768,
+      "store_dir": "/data/jetstream",
+      "sync_interval": 120000000000,
+      "strict": true
+    },
+    "stats": {
+      "memory": 0,
+      "storage": 64890,
+      "reserved_memory": 0,
+      "reserved_storage": 0,
+      "accounts": 1,
+      "ha_assets": 0,
+      "api": {
+        "level": 5,
+        "total": 3,
+        "errors": 0
+      }
+    },
+    "limits": {
+      "default_max_consumers": 1000
+    }
+  },
+  "tls_timeout": 2,
+  "write_deadline": 10000000000,
+  "start": "2026-11-29T09:44:26.05592052Z",
+  "now": "2026-11-29T09:44:41.248461187Z",
+  "uptime": "15s",
+  "mem": 20078592,
+  "cores": 6,
+  "gomaxprocs": 6,
+  "cpu": 0,
+  "connections": 2,
+  "total_connections": 2,
+  "routes": 0,
+  "remotes": 0,
+  "leafnodes": 0,
+  "in_msgs": 323,
+  "in_bytes": 52944,
+  "in_client_msgs": 323,
+  "in_client_bytes": 52944,
+  "out_msgs": 323,
+  "out_bytes": 10699,
+  "out_client_msgs": 323,
+  "out_client_bytes": 10699,
+  "slow_consumers": 0,
+  "stale_connections": 0,
+  "stalled_clients": 0,
+  "subscriptions": 78,
+  "http_req_stats": {
+    "/": 1,
+    "/healthz": 1,
+    "/varz": 1
+  },
+  "config_load_time": "2026-11-29T09:44:26.05592052Z",
+  "config_digest": "sha256:ee0dc015a88aeed55dcf4bfb337388af761a475698b01350ea4a667561332cf7",
+  "feature_flags": {
+    "js_ack_fc_v2": false,
+    "js_api_reply_v2": false,
+    "js_raft_delete_range": true,
+    "js_snapshot_sources": false
+  },
+  "system_account": "SYS",
+  "slow_consumer_stats": {
+    "clients": 0,
+    "routes": 0,
+    "gateways": 0,
+    "leafs": 0
+  },
+  "stale_connection_stats": {
+    "clients": 0,
+    "routes": 0,
+    "gateways": 0,
+    "leafs": 0
+  },
+  "disk_io_wait_stats": {
+    "waiters": 0,
+    "waits": 0,
+    "wait_time": 0,
+    "max_wait_time": 0
+  }
+}

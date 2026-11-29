@@ -2782,7 +2782,19 @@
     "RackTemp makes its own certificate on first start.": "RackTemp crea il proprio certificato al primo avvio.",
     "Sensor": "Sensore",
     "The address of the RackTemp server, with https and its port.": "L'indirizzo del server RackTemp, con https e la sua porta.",
-    "The temperature and humidity of every RackTemp sensor, against the limits set for it.": "Temperatura e umidità di ogni sensore RackTemp, rispetto ai limiti impostati."
+    "The temperature and humidity of every RackTemp sensor, against the limits set for it.": "Temperatura e umidità di ogni sensore RackTemp, rispetto ai limiti impostati.",
+    "A NATS server from its monitoring port: health, connections and messages, the clients connected, and the JetStream streams with their consumers.": "Un server NATS dalla sua porta di monitoraggio: stato, connessioni e messaggi, i client connessi e gli stream JetStream con i loro consumer.",
+    "A consumer with this many messages waiting turns its stream amber. 0 never does.": "Un consumer con così tanti messaggi in attesa rende giallo il suo stream. 0 mai.",
+    "Amber from pending messages": "Giallo da messaggi in attesa",
+    "Every JetStream stream with its messages and size, and the messages its consumers have not taken yet.": "Ogni stream JetStream con i suoi messaggi e la sua dimensione, e i messaggi che i suoi consumer non hanno ancora preso.",
+    "JetStream": "JetStream",
+    "Only for a reverse proxy in front of the monitoring port; nats-server itself asks for none.": "Solo per un reverse proxy davanti alla porta di monitoraggio; nats-server di suo non ne chiede.",
+    "The clients connected now, busiest first, with their address, subscriptions and messages.": "I client connessi ora, i più attivi per primi, con indirizzo, sottoscrizioni e messaggi.",
+    "The monitoring port of nats-server (usually 8222, set with -m or http_port), not the client port 4222.": "La porta di monitoraggio di nats-server (di solito 8222, impostata con -m o http_port), non la porta client 4222.",
+    "Whether the server is healthy, how many clients are connected, the messages in and out since it started, and slow consumers.": "Se il server è in salute, quanti client sono connessi, i messaggi in entrata e in uscita dall'avvio, e i consumer lenti.",
+    "JetStream is not enabled on this server.": "JetStream non è attivo su questo server.",
+    "No client is connected.": "Nessun client è connesso.",
+    "There is no stream yet.": "Non c'è ancora nessuno stream."
   },
   "labels": {
     "Jobs": "Job",
@@ -4172,6 +4184,9 @@
     "Sites not answering": "Siti che non rispondono",
     "Last reading": "Ultima lettura",
     "Limits": "Limiti",
-    "No reading yet": "Ancora nessuna lettura"
+    "No reading yet": "Ancora nessuna lettura",
+    "Messages in": "Messaggi in entrata",
+    "Messages out": "Messaggi in uscita",
+    "Slow consumers": "Consumer lenti"
   }
 }

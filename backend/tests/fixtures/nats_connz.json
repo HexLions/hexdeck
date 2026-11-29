@@ -1,0 +1,52 @@
+{
+  "server_id": "NBASUI4RMU4QTWEJJNEJVRMZRSM3FLN6KN2G6IUE7PSNBC74I5W3CBUT",
+  "now": "2026-11-29T09:44:41.254703502Z",
+  "num_connections": 2,
+  "total": 2,
+  "offset": 0,
+  "limit": 1024,
+  "connections": [
+    {
+      "cid": 6,
+      "kind": "Client",
+      "type": "nats",
+      "ip": "192.168.1.31",
+      "port": 42914,
+      "start": "2026-11-29T09:44:37.323910274Z",
+      "last_activity": "2026-11-29T09:44:37.357343058Z",
+      "rtt": "184\u00b5s",
+      "uptime": "3s",
+      "idle": "3s",
+      "pending_bytes": 0,
+      "in_msgs": 323,
+      "out_msgs": 293,
+      "in_bytes": 52944,
+      "out_bytes": 10549,
+      "subscriptions": 1,
+      "name": "orders-api",
+      "lang": "python3",
+      "version": "2.17.0"
+    },
+    {
+      "cid": 7,
+      "kind": "Client",
+      "type": "nats",
+      "ip": "192.168.1.32",
+      "port": 42928,
+      "start": "2026-11-29T09:44:37.324938894Z",
+      "last_activity": "2026-11-29T09:44:37.357343058Z",
+      "rtt": "184\u00b5s",
+      "uptime": "3s",
+      "idle": "3s",
+      "pending_bytes": 0,
+      "in_msgs": 0,
+      "out_msgs": 30,
+      "in_bytes": 0,
+      "out_bytes": 150,
+      "subscriptions": 1,
+      "name": "billing-worker",
+      "lang": "python3",
+      "version": "2.17.0"
+    }
+  ]
+}
