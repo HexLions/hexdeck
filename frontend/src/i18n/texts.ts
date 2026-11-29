@@ -21,6 +21,14 @@ export function registerTexts(language: string, bundle: TextBundle): void {
 /** Phrases with numbers or sizes inside: the number stays, the words change. */
 const PATTERNS: Record<string, [RegExp, string][]> = {
   de: [
+    [/^(\d+)\/(\d+) servers up$/, '$1/$2 Server erreichbar'],
+    [/^(\d+) sessions$/, '$1 Sitzungen'],
+    [/^(\d+) messages$/, '$1 Nachrichten'],
+    [/^(\d+) consumers$/, '$1 Consumer'],
+    [/^1 consumer$/, '1 Consumer'],
+    [/^(\d+) subs$/, '$1 Abos'],
+    [/^(\d+) redelivered$/, '$1 erneut zugestellt'],
+    [/^(\d+) waiting$/, '$1 wartend'],
     [/^([\d.,]+ [KMGTP]?B) of ([\d.,]+ [KMGTP]?B)$/, '$1 von $2'],
     [/^(\d+) problem\(s\)$/, '$1 Problem(e)'],
     [/^(\d+) queries, (\d+) grabs$/, '$1 Abfragen, $2 Treffer'],
@@ -134,6 +142,13 @@ const PATTERNS: Record<string, [RegExp, string][]> = {
   // Kept inline like the other two rather than in a file of its own, so that
   // one list cannot drift out of the shape the others keep.
   es: [
+    [/^(\d+)\/(\d+) servers up$/, '$1/$2 servidores activos'],
+    [/^(\d+) sessions$/, '$1 sesiones'],
+    [/^(\d+) consumers$/, '$1 consumidores'],
+    [/^1 consumer$/, '1 consumidor'],
+    [/^(\d+) subs$/, '$1 suscripciones'],
+    [/^(\d+) redelivered$/, '$1 reenviados'],
+    [/^(\d+) waiting$/, '$1 en espera'],
     [/^([\d.,]+ [KMGTP]?B) of ([\d.,]+ [KMGTP]?B)$/, '$1 de $2'],
     [/^(\d+) problem\(s\)$/, '$1 problema(s)'],
     [/^(\d+) queries, (\d+) grabs$/, '$1 consultas, $2 capturas'],
@@ -267,6 +282,14 @@ const PATTERNS: Record<string, [RegExp, string][]> = {
     [/^Disk in trouble: (.+)$/, 'Disco con problemas: $1'],
   ],
   it: [
+    [/^(\d+)\/(\d+) servers up$/, '$1/$2 server attivi'],
+    [/^(\d+) sessions$/, '$1 sessioni'],
+    [/^(\d+) messages$/, '$1 messaggi'],
+    [/^(\d+) consumers$/, '$1 consumer'],
+    [/^1 consumer$/, '1 consumer'],
+    [/^(\d+) subs$/, '$1 sottoscrizioni'],
+    [/^(\d+) redelivered$/, '$1 riconsegnati'],
+    [/^(\d+) waiting$/, '$1 in attesa'],
     [/^([\d.,]+ [KMGTP]?B) of ([\d.,]+ [KMGTP]?B)$/, '$1 di $2'],
     [/^(\d+) problem\(s\)$/, '$1 problema/i'],
     [/^(\d+) queries, (\d+) grabs$/, '$1 query, $2 grab'],

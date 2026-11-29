@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 import time
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -21,7 +22,7 @@ from websockets.http11 import Response
 
 from app.adapters import get_adapter
 from app.adapters.base import AdapterError, Context, WidgetData, ago
-from app.adapters.truenas import _version
+from app.adapters.truenas import _smb_machine, _smb_opened, _version, _web_ui
 
 KEY = "1-readonlykey"
 INFO = {"version": "25.10.7", "hostname": "truenas", "uptime_seconds": 3600.5, "loadavg": [0.5, 0.3, 0.1], "physmem": 8_333_570_048, "cores": 4}
@@ -71,9 +72,36 @@ VMS = [{"id": 1, "name": "homeassistant", "vcpus": 1, "cores": 2, "threads": 1, 
        {"id": 2, "name": "windows", "vcpus": 4, "cores": 1, "threads": 1, "memory": 8192, "status": {"state": "STOPPED", "pid": None, "domain_state": "SHUTOFF"}}]
 INSTANCES = [{"id": "pihole", "name": "pihole", "type": "CONTAINER", "status": "RUNNING", "cpu": "1", "memory": 536_870_912},
              {"id": "homeassistant", "name": "homeassistant", "type": "VM", "status": "RUNNING", "cpu": "2", "memory": 4_294_967_296}]
+
+
+def smb_session(user: str, machine: str, socket: str, opened: str, session_id: str) -> dict[str, Any]:
+    """One entry of ``smbstatus -jp`` as Samba writes it (``status_json.c``), not measured."""
+    return {"session_id": session_id, "server_id": {"pid": "4242", "task_id": "0", "vnn": "4294967295", "unique_id": "8461929128395432"},
+            "uid": 3000, "gid": 3000, "username": user, "groupname": "builtin_users", "creation_time": opened,
+            "expiration_time": "30828-09-14T03:30:07.999999+01:00", "auth_time": opened, "remote_machine": machine,
+            "hostname": socket, "session_dialect": "SMB3_11", "client_guid": "4ac46e2c-7c55-11ef-a6b3-0242ac120002",
+            "encryption": {"cipher": "-", "degree": "none"}, "signing": {"cipher": "AES-128-GMAC", "degree": "partial"}, "channels": {}}
+
+
+#: Two sessions from one Mac, one from a TV that gave no name, written with the
+#: offset Samba gives Berlin in winter.
+SMB_SESSIONS = [
+    smb_session("alex", "alex-macbook", "ipv4:192.168.1.31:51547", "2026-11-17T14:55:00.123456+01:00", "11"),
+    smb_session("media", "", "ipv4:192.168.1.40:40112", "2026-11-15T09:00:00.000000+01:00", "12"),
+    smb_session("alex", "alex-macbook", "ipv4:192.168.1.31:51544", "2026-11-17T13:30:00.654321+01:00", "10"),
+]
+
+
+def smb_status(params: list[Any]) -> Any:
+    """``smb.status`` answers the count with a number, the list with the sessions."""
+    return len(SMB_SESSIONS) - 1 if params[2].get("count") else SMB_SESSIONS
+
+
 ANSWERS = {"system.info": INFO, "pool.query": POOLS, "alert.list": ALERTS, "disk.query": DISKS, "disk.temperatures": TEMPERATURES,
            "app.query": APPS, "pool.snapshottask.query": SNAPSHOT_TASKS, "replication.query": REPLICATIONS, "update.status": UPDATE,
-           "network.general.summary": SUMMARY, "service.query": SERVICES, "vm.query": VMS, "virt.instance.query": INSTANCES}
+           "network.general.summary": SUMMARY, "service.query": SERVICES, "vm.query": VMS, "virt.instance.query": INSTANCES,
+           # With {"count": True} TrueNAS' filter_list answers with the number alone.
+           "smb.status": smb_status}
 #: One ``reporting.realtime`` event as 25.x sends it: CPU usage in percent, memory in bytes.
 LIVE = {"cpu": {"cpu": {"usage": 37.25, "temp": None}, "cpu0": {"usage": 40.0, "temp": None}},
         "memory": {"arc_size": 2_000_000_000, "arc_free_memory": 0, "arc_available_memory": 0,
@@ -129,7 +157,8 @@ class FakeTruenas:
                 assert message["params"] == [[], True], "every disk, with its critical temperature"
             if method == "disk.query":
                 assert message["params"] == [[], {"extra": {"pools": True}}], "with the pool each disk is in"
-            self._pending.append(json.dumps({"jsonrpc": "2.0", "id": number, "result": ANSWERS[method]}))
+            answer = ANSWERS[method]
+            self._pending.append(json.dumps({"jsonrpc": "2.0", "id": number, "result": answer(message["params"]) if callable(answer) else answer}))
 
     async def recv(self) -> str:
         return self._pending.pop(0)
@@ -365,6 +394,139 @@ async def test_a_404_in_front_of_a_current_truenas_is_not_remembered_as_an_old_o
             await adapter.fetch("pools", config, {}, ctx)
         assert "reverse proxy" in refused.value.hint
     assert len(attempts) == 2
+
+
+# -- TrueNAS 24.10 (issue #75) ---------------------------------------------------------------------------------------
+# Its nginx has no location for /api/current, and `location /` answers every unknown path with a 302 to /ui/
+# (nginx.conf.mako of TS-24.10.2.4). That is its 404.
+
+INFO_2410 = {**INFO, "version": "TrueNAS-SCALE-24.10.2.4"}
+
+
+def to_the_web_ui(status: int = 302):
+    async def open_socket(url: str, config: dict[str, Any]) -> Any:
+        raise InvalidStatus(Response(status, "Moved Temporarily", Headers({"Location": "https://truenas.example.com/ui/"})))
+
+    return open_socket
+
+
+@respx.mock
+async def test_truenas_2410_over_https_is_read_over_rest(ctx: Context, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The handshake is sent to the login page; that says "no current API" as a 404 would, for the hour."""
+    adapter = get_adapter("truenas")
+    attempts: list[str] = []
+
+    async def gone(url: str, config: dict[str, Any]) -> Any:
+        attempts.append(url)
+        return await to_the_web_ui()(url, config)
+
+    monkeypatch.setattr(adapter, "_open_socket", gone)
+    look = respx.get("https://truenas.example.com/api/current").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://truenas.example.com/ui/"}))
+    respx.get("https://truenas.example.com/api/v2.0/system/info").mock(return_value=httpx.Response(200, json=INFO_2410))
+    respx.get("https://truenas.example.com/api/v2.0/pool").mock(return_value=httpx.Response(200, json=[]))
+    config = {"url": "https://truenas.example.com", "api_key": "2-full"}
+    assert await adapter.test(config, ctx) == "TrueNAS TrueNAS-SCALE-24.10.2.4 on truenas answers."
+    await adapter.fetch("pools", config, {}, ctx)
+    assert len(attempts) == 1, "remembered as a TrueNAS without the current API for the hour"
+    assert not look.called, "the refused handshake said it already"
+
+
+async def _redirecting_server(location: str):
+    """A plain HTTP server that answers every request, the WebSocket handshake too, as TrueNAS 24.10's nginx does."""
+
+    async def answer(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(f"HTTP/1.1 302 Moved Temporarily\r\nServer: nginx\r\nLocation: {location}\r\n"
+                     "Content-Length: 0\r\nConnection: close\r\n\r\n".encode())
+        await writer.drain()
+        writer.close()
+
+    return await asyncio.start_server(answer, "127.0.0.1", 0)
+
+
+@respx.mock
+async def test_truenas_2410_is_read_over_rest_through_the_real_websocket_client(ctx: Context, monkeypatch: pytest.MonkeyPatch) -> None:
+    """websockets follows a redirect itself and cannot follow one to https://: that read as "could not be reached".
+
+    The handshake goes to a real server here; only TLS is left out. What the reporter of #75 measured on 24.10.2.4
+    behind 1.9.1: 302 with ``Location: https://<address>/ui/``.
+    """
+    adapter = get_adapter("truenas")
+    server = await _redirecting_server("https://truenas.example.com:444/ui/")
+    port = server.sockets[0].getsockname()[1]
+    real_open = type(adapter)._open_socket
+    opened: list[str] = []
+
+    async def without_tls(url: str, config: dict[str, Any]) -> Any:
+        opened.append(url)
+        assert url == "wss://truenas.example.com:444/api/current"
+        return await real_open(adapter, f"ws://127.0.0.1:{port}/api/current", {**config, "insecure": False})
+
+    monkeypatch.setattr(adapter, "_open_socket", without_tls)
+    respx.get("https://truenas.example.com:444/api/v2.0/system/info").mock(return_value=httpx.Response(200, json=INFO_2410))
+    look = respx.get("https://truenas.example.com:444/api/current")
+    async with server:
+        assert await adapter.test({"url": "https://truenas.example.com:444", "api_key": "2-full"}, ctx) == \
+            "TrueNAS TrueNAS-SCALE-24.10.2.4 on truenas answers."
+    assert opened == ["wss://truenas.example.com:444/api/current"]
+    assert not look.called, "the refused handshake said it already"
+
+
+async def test_the_websocket_client_hands_a_redirect_back_instead_of_following_it() -> None:
+    server = await _redirecting_server("/ui/")
+    port = server.sockets[0].getsockname()[1]
+    async with server:
+        with pytest.raises(InvalidStatus) as refused:
+            await get_adapter("truenas")._open_socket(f"ws://127.0.0.1:{port}/api/current", {"insecure": False})
+    assert refused.value.response.status_code == 302
+    assert refused.value.response.headers["Location"] == "/ui/"
+
+
+@respx.mock
+async def test_truenas_2410_over_http_is_read_over_rest_when_the_client_follows_the_redirect(monkeypatch: pytest.MonkeyPatch) -> None:
+    """nexdeck's own client follows redirects, so the keyless look ends on the login page with 200."""
+    adapter = get_adapter("truenas")
+    monkeypatch.setattr(adapter, "_open_socket", no_socket)
+    respx.get("http://truenas.example.com/api/current").mock(
+        return_value=httpx.Response(302, headers={"Location": "http://truenas.example.com/ui/"}))
+    respx.get("http://truenas.example.com/ui/").mock(return_value=httpx.Response(200, text="<!doctype html><title>TrueNAS</title>"))
+    respx.get("http://truenas.example.com/api/v2.0/system/info").mock(return_value=httpx.Response(200, json=INFO_2410))
+    following = Context(httpx.AsyncClient(follow_redirects=True), integration_id=1, widget_id=1, cache={})
+    assert await adapter.test({"url": "http://truenas.example.com", "api_key": "2-full"}, following) ==         "TrueNAS TrueNAS-SCALE-24.10.2.4 on truenas answers."
+
+
+@respx.mock
+async def test_a_redirect_somewhere_else_is_no_sign_of_an_old_truenas(ctx: Context, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A sign-in page in front of TrueNAS also redirects. Only TrueNAS' own web interface stands for a 404."""
+    adapter = get_adapter("truenas")
+
+    async def to_sign_in(url: str, config: dict[str, Any]) -> Any:
+        raise InvalidStatus(Response(302, "Found", Headers({"Location": "https://auth.example.com/login?next=/api/current"})))
+
+    monkeypatch.setattr(adapter, "_open_socket", to_sign_in)
+    respx.get("https://truenas.example.com/api/current").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://auth.example.com/login"}))
+    respx.get("https://auth.example.com/login").mock(return_value=httpx.Response(200, text="<!doctype html><title>Sign in</title>"))
+    rest = respx.get(url__startswith="https://truenas.example.com/api/v2.0/").mock(return_value=httpx.Response(200, json=INFO_2410))
+    with pytest.raises(AdapterError) as refused:
+        await adapter.fetch("pools", {"url": "https://truenas.example.com", "api_key": "2-full"}, {}, ctx)
+    assert refused.value.code == "deprecated_api"
+    assert not rest.called
+
+
+@pytest.mark.parametrize(("location", "expected"), [
+    ("/ui/", True),
+    ("/ui", True),
+    ("https://truenas.example.com/ui/", True),
+    ("http://10.0.0.20:81/ui/dashboard", True),
+    ("/uix/", False),
+    ("/api/current", False),
+    ("https://auth.example.com/login?next=/ui/", False),
+    ("", False),
+])
+def test_the_web_ui_is_told_from_other_redirects(location: str, expected: bool) -> None:
+    assert _web_ui(location) is expected
 
 
 @pytest.mark.parametrize(("label", "expected"), [
@@ -636,6 +798,221 @@ async def test_the_services_card_shows_what_is_meant_to_run(ctx: Context, truena
     assert ("UPS", "Stopped", "unknown") in [(item["title"], item["value"], item["status"]) for item in every.items]
 
 
+def sessions_of(card: WidgetData) -> Any:
+    return next((entry["value"] for entry in card.secondary if entry.get("part") == "smb_sessions"), None)
+
+
+def fake_on(monkeypatch: pytest.MonkeyPatch, **kwargs: Any) -> tuple[Any, FakeTruenas]:
+    adapter = get_adapter("truenas")
+    fake = FakeTruenas(**kwargs)
+    monkeypatch.setattr(adapter, "_open_socket", fake.open)
+    return adapter, fake
+
+
+def fresh() -> Context:
+    return Context(httpx.AsyncClient(), integration_id=1, widget_id=1, cache={})
+
+
+def later(monkeypatch: pytest.MonkeyPatch, seconds: float) -> None:
+    """Move the adapter's clock on, so a kept answer has to earn being kept."""
+    import types
+
+    import app.adapters.truenas as module
+
+    monkeypatch.setattr(module, "time", types.SimpleNamespace(monotonic=lambda: time.monotonic() + seconds, time=time.time))
+
+
+def params_of(fake: FakeTruenas, method: str) -> list[Any]:
+    return next(message["params"] for message in fake.sent if message["method"] == method)
+
+
+@pytest.mark.parametrize("version", ["25.04.2.4", "26.0.0", "TrueNAS-27.0.0"])
+async def test_the_services_card_counts_the_open_smb_sessions(version: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Issue #73: whether anybody is connected, counted as TrueNAS counts its own clients."""
+    adapter, fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": version})
+    card = await adapter.fetch("services", HTTPS, {}, fresh())
+    assert params_of(fake, "smb.status") == ["SESSIONS", [], {"count": True}, {"fast": True}]
+    assert card.secondary == [{"label": "SMB sessions", "value": 2, "part": "smb_sessions"}]
+    assert card.status == "bad", "the stopped NFS still colours the card; the count does not"
+    monkeypatch.setitem(ANSWERS, "smb.status", 0)
+    assert sessions_of(await adapter.fetch("services", HTTPS, {}, fresh())) == 0, "nobody connected is said, not left out"
+
+
+@pytest.mark.parametrize("version", ["25.10.7", "25.10.2.1", "", "TrueNAS-SCALE-24.10.2"])
+async def test_smb_sessions_are_not_asked_where_the_method_is_private(version: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """25.10 refuses a read-only key, and logs every call from a full key; an unknown version may be 25.10."""
+    adapter, fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": version})
+    card = await adapter.fetch("services", HTTPS, {}, fresh())
+    assert "smb.status" not in fake.methods()
+    assert card.secondary == []
+    assert [item["title"] for item in card.items] == ["NFS", "SMB", "SSH"]
+
+
+@pytest.mark.parametrize("errname", ["EACCES", "ENOMETHOD"])
+async def test_a_refused_session_count_leaves_the_services_card_as_it_was(errname: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A key whose role lacks SHARING_SMB_READ: the services still show, without the count."""
+    adapter, _fake = fake_on(monkeypatch, refuse={"smb.status": errname})
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    card = await adapter.fetch("services", HTTPS, {}, fresh())
+    assert card.error is None
+    assert card.secondary == []
+    assert [item["title"] for item in card.items] == ["NFS", "SMB", "SSH"]
+
+
+async def test_smb_sessions_are_shown_only_while_smb_runs_and_only_when_wanted(monkeypatch: pytest.MonkeyPatch) -> None:
+    adapter, fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    monkeypatch.setitem(ANSWERS, "service.query", [{**SERVICES[0], "state": "STOPPED", "pids": []}, *SERVICES[1:]])
+    card = await adapter.fetch("services", HTTPS, {}, fresh())
+    assert card.secondary == [], "a stopped SMB has nothing to count; 0 would read as nobody connected"
+    monkeypatch.setitem(ANSWERS, "service.query", [{**SERVICES[0], "enable": False}, *SERVICES[1:]])
+    card = await adapter.fetch("services", HTTPS, {}, fresh())
+    assert sessions_of(card) == 2, "a running SMB not set to start is counted too"
+    monkeypatch.setitem(ANSWERS, "smb.status", [{"session_id": "3", "username": "alex"}])
+    card = await adapter.fetch("services", HTTPS, {}, fresh())
+    assert card.secondary == [], "a list where the count belongs is not a count"
+    fake.sent.clear()
+    card = await adapter.fetch("services", HTTPS, {"show_smb_sessions": False}, fresh())
+    assert "smb.status" not in fake.methods() and "system.info" not in fake.methods(), "switched off is not asked at all"
+    assert card.secondary == []
+
+
+async def test_the_version_for_the_session_count_is_read_once_an_hour(ctx: Context, monkeypatch: pytest.MonkeyPatch) -> None:
+    adapter, fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    await adapter.fetch("services", HTTPS, {}, ctx)
+    assert fake.methods().count("system.info") == 1
+    fake.sent.clear()
+    later(monkeypatch, 1800)
+    await adapter.fetch("services", HTTPS, {}, ctx)
+    assert "system.info" not in fake.methods() and "smb.status" in fake.methods()
+    fake.sent.clear()
+    later(monkeypatch, 3700)
+    await adapter.fetch("services", HTTPS, {}, ctx)
+    assert "system.info" in fake.methods(), "an update to 25.10 or 26 is noticed within the hour"
+
+
+#: 15:00 UTC on 17.11.2026, 16:00 in Berlin, the moment the session ages are read at.
+SESSIONS_READ_AT = datetime(2026, 11, 17, 15, 0, tzinfo=UTC).timestamp()
+
+
+def sessions_read_at(monkeypatch: pytest.MonkeyPatch) -> None:
+    import app.adapters.truenas as module
+
+    monkeypatch.setattr(module, "ago", lambda moment: ago(moment, now=SESSIONS_READ_AT))
+
+
+def rows_of(card: WidgetData) -> list[tuple[Any, ...]]:
+    return [(item["title"], item["subtitle"], item["value"], item["status"]) for item in card.items]
+
+
+@pytest.mark.parametrize("version", ["25.04.2.4", "26.0.0", "TrueNAS-27.0.0"])
+async def test_the_smb_sessions_card_lists_who_is_connected_from_where_and_since_when(version: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Issue #73, round two: who to warn before a restart. A Mac's two sessions are one row."""
+    adapter, fake = fake_on(monkeypatch)
+    sessions_read_at(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": version})
+    card = await adapter.fetch("smb_sessions", HTTPS, {}, fresh())
+    assert params_of(fake, "smb.status") == ["SESSIONS", [], {}, {}], "the list, without fast: no client whose process is gone"
+    assert rows_of(card) == [
+        ("alex", "alex-macbook · SMB 3.1.1", "2 h", "ok"),
+        ("media", "192.168.1.40 · SMB 3.1.1", "2 d", "ok"),
+    ], "connected since the older of the Mac's sessions; the address where the TV gave no name"
+    assert card.secondary == [{"label": "Sessions", "value": 3}, {"label": "Users", "value": 2}]
+    assert card.status == "ok"
+
+
+async def test_nobody_connected_is_an_empty_list_that_says_so(monkeypatch: pytest.MonkeyPatch) -> None:
+    adapter, _fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    monkeypatch.setitem(ANSWERS, "smb.status", [])
+    card = await adapter.fetch("smb_sessions", HTTPS, {}, fresh())
+    assert (card.items, card.status) == ([], "ok")
+    assert card.secondary == [{"label": "Sessions", "value": 0}, {"label": "Users", "value": 0}]
+
+
+async def test_the_count_and_the_list_of_sessions_are_kept_apart(ctx: Context, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Both read smb.status. Kept under the method's name alone, each card got the other's answer."""
+    adapter, _fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    assert sessions_of(await adapter.fetch("services", HTTPS, {}, ctx)) == 2
+    listed = await adapter.fetch("smb_sessions", HTTPS, {}, ctx)
+    assert [item["title"] for item in listed.items] == ["alex", "media"]
+    assert sessions_of(await adapter.fetch("services", HTTPS, {}, ctx)) == 2
+
+
+@pytest.mark.parametrize(("version", "code"), [
+    ("", "smb_sessions_private"), ("TrueNAS-SCALE-24.10.2", "needs_current_api"),
+])
+async def test_the_smb_sessions_card_says_why_a_version_does_not_tell_them(version: str, code: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    adapter, fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": version})
+    with pytest.raises(AdapterError) as closed:
+        await adapter.fetch("smb_sessions", HTTPS, {}, fresh())
+    assert closed.value.code == code
+    assert "smb.status" not in fake.methods()
+
+
+@pytest.mark.parametrize("version", ["25.10.8", "25.10.2.1", "TrueNAS-SCALE-25.10.0"])
+async def test_on_25_10_the_smb_sessions_card_is_grey_and_says_why(version: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Issue #76: 25.10 keeps the sessions private. Nothing is wrong, so no red card and no question asked."""
+    adapter, fake = fake_on(monkeypatch)
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": version})
+    card = await adapter.fetch("smb_sessions", HTTPS, {}, fresh())
+    assert (card.status, card.error, card.items) == ("unknown", None, [])
+    assert card.meta == {"empty": "TrueNAS 25.10 keeps the SMB sessions to itself. They show from TrueNAS 26 on."}
+    assert "smb.status" not in fake.methods(), "a full key would write a warning into TrueNAS' log on every call"
+
+
+async def test_a_stopped_smb_is_said_and_not_shown_as_nobody_connected(monkeypatch: pytest.MonkeyPatch) -> None:
+    adapter, _fake = fake_on(monkeypatch, refuse={"smb.status": "EFAULT"})
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    monkeypatch.setitem(ANSWERS, "service.query", [{**SERVICES[0], "state": "STOPPED", "pids": []}, *SERVICES[1:]])
+    card = await adapter.fetch("smb_sessions", HTTPS, {}, fresh())
+    assert [(item["title"], item["value"], item["status"]) for item in card.items] == [("SMB", "Stopped", "unknown")]
+    assert (card.secondary, card.status, card.error) == ([], "unknown", None)
+
+
+@pytest.mark.parametrize("errname", ["EACCES", "ENOMETHOD"])
+async def test_refused_sessions_are_an_error_on_their_own_card(errname: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The services card goes on without the count; this card has nothing else, so it says why."""
+    adapter, _fake = fake_on(monkeypatch, refuse={"smb.status": errname})
+    monkeypatch.setitem(ANSWERS, "system.info", {**INFO, "version": "26.0.0"})
+    with pytest.raises(AdapterError) as refused:
+        await adapter.fetch("smb_sessions", HTTPS, {}, fresh())
+    assert refused.value.code == "smb_sessions_refused"
+
+
+@pytest.mark.parametrize(("written", "meant"), [
+    ("2026-11-17T14:55:00.123456+01:00", datetime(2026, 11, 17, 13, 55, 0, 123456, tzinfo=UTC)),
+    # 00:30 in Berlin is 23:30 UTC the day before; Samba writes -23:00.
+    ("2026-11-18T00:30:00.000000-23:00", datetime(2026, 11, 17, 23, 30, tzinfo=UTC)),
+    # 20:00 in New York is 01:00 UTC the day after; Samba writes +19:00.
+    ("2026-11-17T20:00:00.000000+19:00", datetime(2026, 11, 18, 1, 0, tzinfo=UTC)),
+    ("2026-11-17T08:00:00.000000-10:00", datetime(2026, 11, 17, 18, 0, tzinfo=UTC)),
+    ("2026-11-17T08:00:00.000000+14:00", datetime(2026, 11, 16, 18, 0, tzinfo=UTC)),
+])
+def test_a_session_s_start_is_read_with_samba_s_offset_put_right(written: str, meant: datetime) -> None:
+    assert _smb_opened(written) == meant.timestamp()
+
+
+@pytest.mark.parametrize("written", [None, "", "yesterday", 1_789_712_345])
+def test_a_start_that_cannot_be_read_is_none(written: Any) -> None:
+    assert _smb_opened(written) is None
+
+
+@pytest.mark.parametrize(("session", "machine"), [
+    ({"remote_machine": "alex-macbook", "hostname": "ipv4:192.168.1.31:51547"}, "alex-macbook"),
+    ({"remote_machine": "", "hostname": "ipv4:192.168.1.40:40112"}, "192.168.1.40"),
+    ({"remote_machine": " ", "hostname": "ipv6:fd00::40:40112"}, "fd00::40"),
+    ({}, "?"),
+])
+def test_the_machine_is_its_name_else_its_address_without_the_port(session: dict[str, Any], machine: str) -> None:
+    assert _smb_machine(session) == machine
+
+
 async def test_vms_and_containers_are_counted_once(ctx: Context, truenas) -> None:
     adapter, _fake = truenas
     card = await adapter.fetch("vms", HTTPS, {}, ctx)
@@ -746,7 +1123,7 @@ def test_a_truenas_update_is_told_once() -> None:
     assert adapter.detect("system", None, after, {}) == []
 
 
-@pytest.mark.parametrize("kind", ["interfaces", "services", "vms"])
+@pytest.mark.parametrize("kind", ["interfaces", "services", "smb_sessions", "vms"])
 def test_every_card_from_nexdeck_has_a_demo(kind: str) -> None:
     data = get_adapter("truenas").demo(kind, {}, 3)
     assert data.items, kind
