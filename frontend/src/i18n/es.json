@@ -43,7 +43,7 @@
       "nexmail_mailbox_unknown": "Un buzón elegido en esta tarjeta ya no está compartido con esta clave. Vuelve a elegir los buzones en los ajustes de la tarjeta, o comparte el buzón con la clave en nexmail.",
       "nexmail_bad_limit": "nexmail rechazó el número de mensajes. Elige entre 1 y 20.",
       "nexpulse_key_invalid": "nexpulse no conoce esta clave API, o fue revocada. Crea una clave en nexpulse en Ajustes → Claves API e introdúcela en esta conexión.",
-      "nexpulse_read_only": "Esta clave API solo puede leer. Crea una clave con “Leer e iniciar pruebas” en nexpulse para iniciar una prueba desde nexdeck.",
+      "nexpulse_read_only": "Esta clave API solo puede leer. Crea una clave con “Leer e iniciar pruebas” en nexpulse para iniciar una prueba desde HexDeck.",
       "nexpulse_busy": "nexpulse ya está ejecutando una prueba. La tarjeta la muestra en cuanto termine.",
       "nexpulse_source_off": "Esta fuente está desactivada en nexpulse. Actívala allí, o elige otra fuente en los ajustes de la tarjeta.",
       "nexpulse_source_unknown": "nexpulse no conoce esta fuente. Elige otra en los ajustes de la tarjeta.",
@@ -66,7 +66,7 @@
       "oidc_state_mismatch": "El intento de inicio de sesión caducó. Inténtalo de nuevo.",
       "oidc_unreachable": "No se pudo contactar con el proveedor de identidad.",
       "oidc_bad_token": "No se pudo verificar la respuesta del proveedor de identidad.",
-      "oidc_no_account": "Todavía no hay ninguna cuenta de nexdeck vinculada a esta identidad.",
+      "oidc_no_account": "Todavía no hay ninguna cuenta de HexDeck vinculada a esta identidad.",
       "oidc_disabled": "Esta cuenta está desactivada.",
       "oidc_token_refused": "El proveedor de identidad rechazó el código de inicio de sesión.",
       "oidc_no_public_url": "La URL pública no está configurada. Un administrador tiene que configurarla primero.",
@@ -118,7 +118,7 @@
     "intro": {
       "0": "La primera cuenta es la de administrador. Todo lo demás se puede cambiar después.",
       "1": "Ambas cosas se pueden cambiar en cualquier momento en el perfil.",
-      "2": "La demo llena un tablero con datos inventados y en movimiento para que veas lo que nexdeck sabe hacer. Un host Docker real te muestra tus contenedores al momento."
+      "2": "La demo llena un tablero con datos inventados y en movimiento para que veas lo que HexDeck sabe hacer. Un host Docker real te muestra tus contenedores al momento."
     },
     "passwordHelp": "Al menos ocho caracteres.",
     "demo": {
@@ -161,9 +161,9 @@
     },
     "mail": {
       "title": "Servidor de correo",
-      "help": "Cómo envía nexdeck su propio correo: restablecimientos de contraseña y otros mensajes que tienen que salir antes de que nadie haya iniciado sesión. Los canales de notificación tienen su propio servidor.",
+      "help": "Cómo envía HexDeck su propio correo: restablecimientos de contraseña y otros mensajes que tienen que salir antes de que nadie haya iniciado sesión. Los canales de notificación tienen su propio servidor.",
       "host": "Servidor SMTP",
-      "hostHelp": "Vacío significa que nexdeck no envía ningún correo.",
+      "hostHelp": "Vacío significa que HexDeck no envía ningún correo.",
       "port": "Puerto",
       "security": "Cifrado",
       "securityNone": "Ninguno",
@@ -314,10 +314,10 @@
       "installation": "Instalación",
       "installationHelp": "Ajustes que afectan a toda la instalación.",
       "publicUrl": "URL pública",
-      "publicUrlHelp": "Tal como ven los navegadores a nexdeck. Necesaria para los proveedores de identidad y Web Push.",
+      "publicUrlHelp": "Tal como ven los navegadores a HexDeck. Necesaria para los proveedores de identidad y Web Push.",
       "demo": "Modo demo para todo",
       "demoHelp": "Todos los widgets muestran datos falsos. Desactívalo cuando conectes servicios reales.",
-      "demoForced": "Definido por NEXDECK_DEMO en el contenedor. Quita la variable y reinicia para desactivarlo.",
+      "demoForced": "Definido por HEXDECK_DEMO en el contenedor. Quita la variable y reinicia para desactivarlo.",
       "updateCheck": "Buscar actualizaciones",
       "updateCheckHelp": "Pregunta a GitHub una vez al día si hay un HexDeck más nuevo, y cada seis horas por las últimas publicaciones de tus servicios conectados. Desactivado de fábrica.",
       "oidc": "Proveedores de identidad",
@@ -331,7 +331,7 @@
       "oidcAutoCreate": "Crear cuentas en el primer inicio de sesión",
       "oidcAutoCreateHelp": "Desactivado: solo las personas invitadas y las cuentas vinculadas entran a través de este proveedor. Activado: quien tenga una cuenta allí obtiene una aquí, con el rol elegido arriba.",
       "oidcTrustsSecondFactor": "Este proveedor comprueba un segundo factor por sí mismo",
-      "oidcTrustsSecondFactorHelp": "Desactivado significa que nexdeck pide su propio código después de que este proveedor inicie la sesión de alguien, si esa cuenta tiene uno configurado. Actívalo donde authentik, Authelia o Keycloak ya lo piden.",
+      "oidcTrustsSecondFactorHelp": "Desactivado significa que HexDeck pide su propio código después de que este proveedor inicie la sesión de alguien, si esa cuenta tiene uno configurado. Actívalo donde authentik, Authelia o Keycloak ya lo piden.",
       "oidcRedirect": "URI de redirección que hay que registrar en el proveedor: {{url}}",
       "oidcAdd": "Añadir proveedor",
       "oidcIssuerChangeTitle": "¿Cambiar el emisor?",
@@ -366,13 +366,13 @@
       "title": "Búsqueda que sale de casa",
       "help": "La barra de Ctrl+K encuentra tableros, tarjetas y ajustes. Aquí decides adónde más puede ir una palabra escrita: a un buscador, o a un servicio que ya está conectado.",
       "enabled": "Ofrecer la salida",
-      "enabledHelp": "Desactivado significa que la barra se queda dentro de nexdeck.",
+      "enabledHelp": "Desactivado significa que la barra se queda dentro de HexDeck.",
       "name": "Nombre",
       "url": "Dirección con {query}",
       "prefix": "Atajo",
       "add": "Añadir un destino",
       "remove": "Quitar {{name}}",
-      "empty": "Todavía no hay ningún destino. Sin uno, la barra se queda dentro de nexdeck.",
+      "empty": "Todavía no hay ningún destino. Sin uno, la barra se queda dentro de HexDeck.",
       "fromIntegrations": "Tomarlos de las conexiones",
       "nothingNew": "No se encontró nada nuevo.",
       "added": "{{count}} destino tomado.",
@@ -381,7 +381,7 @@
     },
     "appearance": {
       "title": "Aspecto",
-      "help": "nexdeck trae un aspecto en dos brillos. Aquí eliges el color de acento para todos, y puedes añadir una hoja de estilo propia.",
+      "help": "HexDeck trae un aspecto en dos brillos. Aquí eliges el color de acento para todos, y puedes añadir una hoja de estilo propia.",
       "accent": "Color de acento",
       "accentHelp": "Se aplica a todas las cuentas y a ambos brillos.",
       "own": "Un color propio",
@@ -389,7 +389,7 @@
       "ownHex": "Color como valor hexadecimal",
       "backToPreset": "Volver a la selección",
       "css": "Hoja de estilo propia",
-      "cssHelp": "Se carga en todas las páginas, después de todo lo que trae nexdeck.",
+      "cssHelp": "Se carga en todas las páginas, después de todo lo que trae HexDeck.",
       "cssLimits": "Como máximo 20.000 caracteres. @import no está permitido: traería un archivo de otro sitio.",
       "reset": "Volver a lo que traía",
       "previewTitle": "Vista previa",
@@ -436,9 +436,9 @@
     },
     "journal": {
       "title": "Nivel de registro",
-      "intro": "Cuánto anota nexdeck. Un nivel más detallado se aplica al instante, sin reiniciar, y vuelve a desactivarse solo.",
+      "intro": "Cuánto anota HexDeck. Un nivel más detallado se aplica al instante, sin reiniciar, y vuelve a desactivarse solo.",
       "level": "Nivel",
-      "fixedByEnv": "Definido mediante NEXDECK_LOG_LEVEL y no se cambia aquí.",
+      "fixedByEnv": "Definido mediante HEXDECK_LOG_LEVEL y no se cambia aquí.",
       "duration": "Durante cuánto tiempo",
       "durationHelp": "Un nivel detallado escribe mucho. Esto es cuándo vuelve a lo normal.",
       "untilRestart": "Hasta el próximo reinicio",
@@ -626,7 +626,7 @@
   },
   "channels": {
     "push": "Web Push en este dispositivo",
-    "pushHelp": "Las notificaciones llegan a este navegador o a la app instalada, aunque nexdeck esté cerrado.",
+    "pushHelp": "Las notificaciones llegan a este navegador o a la app instalada, aunque HexDeck esté cerrado.",
     "pushOn": "Web Push está activado en este dispositivo.",
     "pushOff": "Web Push está desactivado en este dispositivo.",
     "pushDenied": "El navegador rechazó las notificaciones. Permítelas en los ajustes del sitio.",
@@ -671,7 +671,7 @@
       },
       "gotify": {
         "server": "Introduce a la izquierda la dirección de tu servidor Gotify.",
-        "app": "En Gotify, abre Apps y crea una para nexdeck.",
+        "app": "En Gotify, abre Apps y crea una para HexDeck.",
         "token": "Copia el token de la aplicación y pégalo a la izquierda."
       },
       "apprise": {
@@ -1003,17 +1003,17 @@
     "askFailed": "GitHub no respondió. No se sabe nada de la versión más reciente.",
     "updateAvailable": "Ya está disponible {{version}}",
     "thanks": "Gracias",
-    "thanksIntro": "nexdeck se basa en el trabajo de otras personas. Parte de lo que sigue es cortesía, parte son sus condiciones.",
+    "thanksIntro": "HexDeck se basa en el trabajo de otras personas. Parte de lo que sigue es cortesía, parte son sus condiciones.",
     "forerunners": "Llegaron primero",
-    "forerunnersNote": "Homarr, Homepage y Glance mostraron lo que puede ser un panel para un homelab. nexdeck siguió su propio camino, y partió del suyo.",
+    "forerunnersNote": "Homarr, Homepage y Glance mostraron lo que puede ser un panel para un homelab. HexDeck siguió su propio camino, y partió del suyo.",
     "icons": "Iconos",
     "iconsNote": "Dashboard Icons tiene los logotipos de los servicios, Lucide los símbolos dibujados. Ambos pasan por el servidor, así que ningún navegador habla con una red de contenidos.",
     "dataSources": "Datos",
     "weatherNote": "El widget del tiempo pregunta a Open-Meteo, gratis y sin cuenta. Sus datos proceden de los servicios meteorológicos nacionales.",
     "services": "Plex, Jellyfin, Emby, Radarr, Sonarr, Home Assistant y los demás",
-    "servicesNote": "nexdeck lee sus API. Los nombres y logotipos les pertenecen, y ninguno de estos proyectos tiene nada que ver con nexdeck.",
+    "servicesNote": "HexDeck lee sus API. Los nombres y logotipos les pertenecen, y ninguno de estos proyectos tiene nada que ver con HexDeck.",
     "notifyServices": "Servicios de notificación",
-    "notifyNote": "Adónde escribe nexdeck cuando pasa algo. Apprise por sí solo habla con cien más.",
+    "notifyNote": "Adónde escribe HexDeck cuando pasa algo. Apprise por sí solo habla con cien más.",
     "builtWith": "Hecho con",
     "family": "La familia nexapps",
     "familyNote": "Nexview pide películas y series, nexmail es el cliente de correo, nexpulse mide la línea, nexcrate trae películas, series y música, nexbeat encuentra música, nextrmnl abre SSH y SFTP en el navegador, y nexdeck vigila las máquinas en las que funcionan."
@@ -1031,7 +1031,7 @@
     "nothingUpcoming": "Nada próximo",
     "noLinks": "Todavía no hay enlaces",
     "noUrl": "No hay ninguna URL",
-    "noSelfFrame": "Esta tarjeta no puede mostrar el propio nexdeck",
+    "noSelfFrame": "Esta tarjeta no puede mostrar el propio HexDeck",
     "noEntries": "Sin entradas",
     "waitingLog": "Esperando líneas de registro…",
     "collecting": "Recopilando…",
@@ -1203,7 +1203,7 @@
     "timeout": "Plex no confirmó el inicio de sesión a tiempo. Inténtalo de nuevo.",
     "server": "Servidor",
     "shared": "compartido",
-    "pickServer": "Las direcciones locales van primero; elige otra si nexdeck no puede llegar a ella.",
+    "pickServer": "Las direcciones locales van primero; elige otra si HexDeck no puede llegar a ella.",
     "noServers": "Esta cuenta no tiene un servidor Plex propio."
   },
   "gauge": {
@@ -1229,7 +1229,7 @@
       "manual": "A mano"
     },
     "reason": {
-      "too_new": "De un nexdeck más reciente",
+      "too_new": "De un HexDeck más reciente",
       "ok": "ok"
     },
     "list": {
@@ -1259,9 +1259,9 @@
       "warning": "Esto reemplaza la base de datos, la clave y las fotos. Se cierra la sesión de todo el mundo, también la tuya. Antes se hace una copia del estado actual.",
       "withoutSafetyCopy": "Restaurar aunque no se pueda escribir la copia de seguridad del estado actual. Solo cuando lo que está roto es precisamente esa copia.",
       "confirm": "Escribe {{name}} para confirmar",
-      "keyOnlyFromEnv": "Este archivo no contiene ninguna clave. Esta instalación toma su clave de NEXDECK_SECRET_KEY, así que las credenciales se podrán leer si la variable tiene el mismo valor que en la máquina de la que viene la copia.",
-      "noKeyAtAll": "Este archivo no contiene ninguna clave, y aquí tampoco hay ninguna en el entorno. nexdeck creará una nueva, y después no se podrá leer ninguna credencial guardada. Habría que volver a introducir todas las conexiones.",
-      "envKeyWins": "Este archivo trae una clave, pero aquí está definida NEXDECK_SECRET_KEY y es la que gana. Las credenciales siguen sin poder leerse, salvo que la variable tenga el mismo valor."
+      "keyOnlyFromEnv": "Este archivo no contiene ninguna clave. Esta instalación toma su clave de HEXDECK_SECRET_KEY, así que las credenciales se podrán leer si la variable tiene el mismo valor que en la máquina de la que viene la copia.",
+      "noKeyAtAll": "Este archivo no contiene ninguna clave, y aquí tampoco hay ninguna en el entorno. HexDeck creará una nueva, y después no se podrá leer ninguna credencial guardada. Habría que volver a introducir todas las conexiones.",
+      "envKeyWins": "Este archivo trae una clave, pero aquí está definida HEXDECK_SECRET_KEY y es la que gana. Las credenciales siguen sin poder leerse, salvo que la variable tenga el mismo valor."
     },
     "copies": {
       "none": "Copias fuera de este disco: ninguna. Pon HEXDECK_BACKUP_COPY_DIR en una carpeta compartida montada para que cada copia de seguridad llegue también allí.",
