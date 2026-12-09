@@ -1333,6 +1333,26 @@
         "The connection to pick in the card sheet, and any refusal, come into sight even when you had scrolled down.",
         "i18next moves to 26.7.2 for GHSA-6jcc-5g8w-32mx."
       ]
+    },
+    "0.39.0": {
+      "lead": "HexDeck 0.39.0: four new services for the lab, and fourteen security fixes in the frontend's packages.",
+      "sections": [
+        {
+          "title": "Four new services",
+          "body": "Vault and OpenBao (sealed or not, active or standby, the secret engines), LibreNMS (devices down and active alerts), Snipe-IT (assets by state, audits due, stock running low) and Kanboard (open and overdue tasks, one project's board). All in beta.",
+          "path": "System > Connections"
+        },
+        {
+          "title": "Security updates",
+          "body": "DOMPurify and react-router move to versions that fix five advisories; four build tools are raised for the rest.",
+          "path": "System > About"
+        }
+      ],
+      "smallTitle": "Smaller things",
+      "small": [
+        "A guide for getting back in without a compose file, on TrueNAS, Unraid or Portainer.",
+        "SiteWatcher as a worked example for the JSON API card."
+      ]
     }
   }
 }

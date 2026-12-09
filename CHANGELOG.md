@@ -5,7 +5,10 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
-## Unreleased
+## 0.39.0 (2026-12-09)
+
+Four new services for the lab, fourteen security fixes in the frontend
+packages, and Spanish that names HexDeck.
 
 ### Added
 
@@ -31,6 +34,13 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   7.1.2 (GHSA-ghv9-86vm-4v8m), and glob 14.0.9 and minimatch 11.0.12 through
   the overrides (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g,
   GHSA-c859-jr93-m5j4, GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75).
+
+### Fixed
+
+- **Spanish says HexDeck.** Twenty-six Spanish texts still named nexdeck,
+  among them the environment variables to set (`NEXDECK_DEMO`,
+  `NEXDECK_LOG_LEVEL`, `NEXDECK_SECRET_KEY`), which do nothing in HexDeck;
+  they name `HEXDECK_` now.
 
 ### Documentation
 
