@@ -1,0 +1,51 @@
+{
+  "getVersion": "1.2.58",
+  "getAllProjects": [
+    {"id": "1", "name": "Website relaunch", "is_active": "1", "token": "", "last_modified": "1790000000", "is_public": "0", "is_private": "0",
+     "owner_id": "1", "description": "", "identifier": "", "url": {"board": "http://kanboard.local/?controller=BoardViewController&action=show&project_id=1", "list": "http://kanboard.local/?controller=TaskListController&action=show&project_id=1"}},
+    {"id": "2", "name": "Office", "is_active": "1", "owner_id": "1", "description": "", "is_private": "0",
+     "url": {"board": "http://kanboard.local/?controller=BoardViewController&action=show&project_id=2"}},
+    {"id": "3", "name": "Old project", "is_active": "0", "owner_id": "1", "description": "", "is_private": "0",
+     "url": {"board": "http://kanboard.local/?controller=BoardViewController&action=show&project_id=3"}}
+  ],
+  "getMyProjects": [
+    {"id": "2", "name": "Office", "is_active": "1", "owner_id": "1", "description": "", "is_private": "0"}
+  ],
+  "getOverdueTasks": [
+    {"id": "10", "title": "Renew the TLS certificate", "date_due": "{{DUE_9D}}", "project_id": "1", "creator_id": "1", "owner_id": "2",
+     "project_name": "Website relaunch", "assignee_username": "maria", "assignee_name": "Maria Rossi"},
+    {"id": "11", "title": "Send the invoice", "date_due": "{{DUE_5H}}", "project_id": "2", "creator_id": "1", "owner_id": "0",
+     "project_name": "Office", "assignee_username": null, "assignee_name": null}
+  ],
+  "getMyOverdueTasks": [
+    {"id": "11", "title": "Send the invoice", "date_due": "{{DUE_5H}}", "project_id": "2", "creator_id": "1", "owner_id": "3",
+     "project_name": "Office", "assignee_username": "jan", "assignee_name": null}
+  ],
+  "getOverdueTasksByProject": [
+    {"id": "10", "title": "Renew the TLS certificate", "date_due": "{{DUE_9D}}", "project_id": "1", "creator_id": "1", "owner_id": "2",
+     "project_name": "Website relaunch", "assignee_username": "maria", "assignee_name": "Maria Rossi"}
+  ],
+  "getProjectById": {"id": "1", "name": "Website relaunch", "is_active": "1", "owner_id": "1", "description": "", "is_private": "0",
+                     "url": {"board": "http://kanboard.local/?controller=BoardViewController&action=show&project_id=1"}},
+  "getProjectByName": {"id": "1", "name": "Website relaunch", "is_active": "1", "owner_id": "1", "description": "", "is_private": "0",
+                       "url": {"board": "http://kanboard.local/?controller=BoardViewController&action=show&project_id=1"}},
+  "getBoard": [
+    {"id": 1, "name": "Default swimlane", "position": "1", "is_active": "1", "project_id": "1", "nb_swimlanes": 2, "nb_columns": 3, "nb_tasks": 4, "columns": [
+      {"id": 1, "title": "Backlog", "position": "1", "task_limit": "0", "description": "", "hide_in_dashboard": "0", "project_id": "1",
+       "nb_open_tasks": "5", "tasks": [], "nb_tasks": 3, "score": 0, "column_nb_open_tasks": "5"},
+      {"id": 2, "title": "Work in progress", "position": "2", "task_limit": "2", "description": "", "hide_in_dashboard": "0", "project_id": "1",
+       "nb_open_tasks": "3", "tasks": [], "nb_tasks": 1, "score": 0, "column_nb_open_tasks": "3"},
+      {"id": 3, "title": "Done", "position": "3", "task_limit": "0", "description": "", "hide_in_dashboard": "0", "project_id": "1",
+       "nb_open_tasks": "1", "tasks": [], "nb_tasks": 0, "score": 0, "column_nb_open_tasks": "1"}
+    ]},
+    {"id": 2, "name": "Launch", "position": "2", "is_active": "1", "project_id": "1", "nb_swimlanes": 2, "nb_columns": 3, "nb_tasks": 5, "columns": [
+      {"id": 1, "title": "Backlog", "position": "1", "task_limit": "0", "description": "", "hide_in_dashboard": "0", "project_id": "1",
+       "nb_open_tasks": "5", "tasks": [], "nb_tasks": 2, "score": 0, "column_nb_open_tasks": "5"},
+      {"id": 2, "title": "Work in progress", "position": "2", "task_limit": "2", "description": "", "hide_in_dashboard": "0", "project_id": "1",
+       "nb_open_tasks": "3", "tasks": [], "nb_tasks": 2, "score": 0, "column_nb_open_tasks": "3"},
+      {"id": 3, "title": "Done", "position": "3", "task_limit": "0", "description": "", "hide_in_dashboard": "0", "project_id": "1",
+       "nb_open_tasks": "1", "tasks": [], "nb_tasks": 1, "score": 0, "column_nb_open_tasks": "1"}
+    ]}
+  ],
+  "tasks": {"1": 9, "2": 2}
+}
