@@ -194,9 +194,30 @@ Without shell access to the running container, start it once with a way
 back in instead:
 
 ```
-docker compose run --rm -e HEXDECK_RESCUE=1 HexDeck
+docker compose run --rm -e HEXDECK_RESCUE=1 hexdeck
 ```
 
 That prints a one-time sign-in link, valid for fifteen minutes, and nothing
 else; it does not start the server. Use it, set a password, and start
 normally again. The link is written to the terminal only, never to the log.
+
+Without a compose file at hand (TrueNAS, Unraid, Portainer), ask the running
+container instead. It keeps running, nothing needs a restart:
+
+```
+docker exec -u hexdeck -e HEXDECK_RESCUE=1 <container> python -c "import app.main"
+```
+
+`docker ps` names the container; on TrueNAS it is usually
+`ix-hexdeck-hexdeck-1`, and the commands need `sudo` in the host shell. From a
+shell already inside the container, such as the one TrueNAS opens from the
+app's container list:
+
+```
+cd /app && HEXDECK_RESCUE=1 gosu hexdeck python -c "import app.main"
+```
+
+Run it as the `hexdeck` user as shown, not as root, so the files in the data
+directory keep their owner. Without a public address set under System, the link
+starts with `http://localhost:8000`: replace that part with the address you
+open HexDeck at and keep the rest.

@@ -5,6 +5,23 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
+## Unreleased
+
+### Security
+
+- **DOMPurify 3.5.1** for GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j, and
+  **react-router 7.18.7** for GHSA-2rq8-3rm6-2w8f, GHSA-mjj8-rxh9-q8f5 and
+  GHSA-qhgm-jj2j-75wj. From nexdeck.
+- Build and test tools only: terser 5.51.4 (GHSA-6jpm-p5cq-9q44), cross-spawn
+  7.1.2 (GHSA-ghv9-86vm-4v8m), and glob 14.0.9 and minimatch 11.0.12 through
+  the overrides (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g,
+  GHSA-c859-jr93-m5j4, GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75).
+
+### Documentation
+
+- Getting back in without a compose file, on TrueNAS, Unraid or Portainer,
+  and SiteWatcher as an example for the JSON API card. From nexdeck.
+
 ## 0.38.0 (2026-11-29)
 
 Five new services, SMB sessions on TrueNAS, and charts of several Prometheus
