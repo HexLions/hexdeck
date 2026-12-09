@@ -21,6 +21,8 @@ export function registerTexts(language: string, bundle: TextBundle): void {
 /** Phrases with numbers or sizes inside: the number stays, the words change. */
 const PATTERNS: Record<string, [RegExp, string][]> = {
   de: [
+    [/^(\d+[smhd](?: \d+[smhd])?) overdue$/, '$1 überfällig'],
+    [/^Limit (\d+)$/, 'Limit $1'],
     [/^(\d+)\/(\d+) servers up$/, '$1/$2 Server erreichbar'],
     [/^(\d+) sessions$/, '$1 Sitzungen'],
     [/^(\d+) messages$/, '$1 Nachrichten'],
@@ -142,6 +144,8 @@ const PATTERNS: Record<string, [RegExp, string][]> = {
   // Kept inline like the other two rather than in a file of its own, so that
   // one list cannot drift out of the shape the others keep.
   es: [
+    [/^(\d+[smhd](?: \d+[smhd])?) overdue$/, '$1 de retraso'],
+    [/^Limit (\d+)$/, 'Límite $1'],
     [/^(\d+)\/(\d+) servers up$/, '$1/$2 servidores activos'],
     [/^(\d+) sessions$/, '$1 sesiones'],
     [/^(\d+) consumers$/, '$1 consumidores'],
@@ -282,6 +286,8 @@ const PATTERNS: Record<string, [RegExp, string][]> = {
     [/^Disk in trouble: (.+)$/, 'Disco con problemas: $1'],
   ],
   it: [
+    [/^(\d+[smhd](?: \d+[smhd])?) overdue$/, '$1 in ritardo'],
+    [/^Limit (\d+)$/, 'Limite $1'],
     [/^(\d+)\/(\d+) servers up$/, '$1/$2 server attivi'],
     [/^(\d+) sessions$/, '$1 sessioni'],
     [/^(\d+) messages$/, '$1 messaggi'],
