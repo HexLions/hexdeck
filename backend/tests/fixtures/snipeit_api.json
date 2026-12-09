@@ -1,0 +1,46 @@
+{
+  "version": {"version": "v8.8.6", "build_version": "1234", "hash_version": "gabcdef0", "full_version": "v8.8.6 - build 1234-gabcdef0"},
+  "statuslabels": {
+    "total": 5,
+    "rows": [
+      {"id": 1, "name": "Ready to Deploy", "type": "deployable", "color": "#3c8dbc", "show_in_nav": false, "default_label": true, "assets_count": 120, "notes": "", "created_by": null, "created_at": null, "updated_at": null},
+      {"id": 2, "name": "Deployed", "type": "deployable", "color": null, "show_in_nav": false, "default_label": false, "assets_count": 90, "notes": "", "created_by": null, "created_at": null, "updated_at": null},
+      {"id": 3, "name": "Pending", "type": "pending", "color": null, "show_in_nav": false, "default_label": false, "assets_count": 7, "notes": "", "created_by": null, "created_at": null, "updated_at": null},
+      {"id": 4, "name": "Archived", "type": "archived", "color": null, "show_in_nav": false, "default_label": false, "assets_count": 30, "notes": "", "created_by": null, "created_at": null, "updated_at": null},
+      {"id": 5, "name": "Out for Repair", "type": "undeployable", "color": null, "show_in_nav": false, "default_label": false, "assets_count": 4, "notes": "", "created_by": null, "created_at": null, "updated_at": null}
+    ]
+  },
+  "deployed": {"total": 88, "rows": [], "current_page": 1, "per_page": 1, "total_pages": 88},
+  "rtd": {"total": 117, "rows": [], "current_page": 1, "per_page": 1, "total_pages": 117},
+  "overdue": {
+    "total": 2,
+    "rows": [
+      {"id": 42, "name": "Reception laptop", "asset_tag": "A-0042", "serial": "PF3X0001", "model": {"id": 3, "name": "ThinkPad T14"},
+       "status_label": {"id": 2, "name": "Deployed", "status_type": "deployable", "status_meta": "deployed", "tag_color": null},
+       "location": {"id": 1, "name": "Head office"}, "assigned_to": {"id": 7, "name": "Front desk", "type": "user"},
+       "last_audit_date": {"datetime": "2026-05-02 09:00:00", "formatted": "2026-05-02 09:00"}, "next_audit_date": {"date": "2026-11-02", "formatted": "2026-11-02"}},
+      {"id": 107, "name": "R&amp;D bench scope", "asset_tag": "A-0107", "serial": "", "model": {"id": 9, "name": "Rigol DS1054Z"},
+       "location": null, "assigned_to": null,
+       "last_audit_date": null, "next_audit_date": {"date": "2026-11-30", "formatted": "2026-11-30"}}
+    ],
+    "current_page": 1, "per_page": 10, "total_pages": 1
+  },
+  "due": {
+    "total": 1,
+    "rows": [
+      {"id": 230, "name": "", "asset_tag": "A-0230", "serial": "", "model": {"id": 12, "name": "Samsung QM55"},
+       "location": {"id": 1, "name": "Head office"}, "assigned_to": null,
+       "last_audit_date": null, "next_audit_date": {"date": "2026-12-18", "formatted": "2026-12-18"}}
+    ],
+    "current_page": 1, "per_page": 10, "total_pages": 1
+  },
+  "low_stock": {
+    "total": 3,
+    "rows": [
+      {"id": "consumable-5", "item": {"id": 5, "name": "Toner &amp; drum", "type": "consumable", "deleted_at": null}, "qty": 0, "min_amt": 2, "remaining": -1, "percent": 0, "available_actions": {"adjust_quantity": true}},
+      {"id": "accessory-8", "item": {"id": 8, "name": "USB-C cable", "type": "accessory", "deleted_at": null}, "qty": 0, "min_amt": 5, "remaining": 3, "percent": 30, "available_actions": {"adjust_quantity": true}},
+      {"id": "license-2", "item": {"id": 2, "name": "Office suite", "type": "license", "deleted_at": null}, "qty": 0, "min_amt": 5, "remaining": 4, "percent": 0, "available_actions": {"adjust_quantity": false}}
+    ],
+    "current_page": 1, "per_page": 10, "total_pages": 1
+  }
+}
