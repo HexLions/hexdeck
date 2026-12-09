@@ -563,6 +563,26 @@
         "La conexión a elegir en el panel de tarjetas, y un rechazo, aparecen a la vista aunque hubieras bajado.",
         "i18next pasa a 26.7.2 por GHSA-6jcc-5g8w-32mx."
       ]
+    },
+    "0.39.0": {
+      "lead": "HexDeck 0.39.0: cuatro servicios nuevos para el lab y catorce correcciones de seguridad en los paquetes del frontend.",
+      "sections": [
+        {
+          "title": "Cuatro servicios nuevos",
+          "body": "Vault y OpenBao (sellado o no, activo o en espera, los secret engines), LibreNMS (dispositivos caídos y alertas activas), Snipe-IT (activos por estado, auditorías pendientes, existencias bajas) y Kanboard (tareas abiertas y vencidas, el tablero de un proyecto). Todos en beta.",
+          "path": "Sistema > Conexiones"
+        },
+        {
+          "title": "Actualizaciones de seguridad",
+          "body": "DOMPurify y react-router pasan a versiones que corrigen cinco avisos; cuatro herramientas de compilación se actualizan para el resto.",
+          "path": "Sistema > Acerca de"
+        }
+      ],
+      "smallTitle": "Cosas más pequeñas",
+      "small": [
+        "Una guía para volver a entrar sin archivo compose, en TrueNAS, Unraid o Portainer.",
+        "SiteWatcher como ejemplo completo para la tarjeta JSON API."
+      ]
     }
   }
 }

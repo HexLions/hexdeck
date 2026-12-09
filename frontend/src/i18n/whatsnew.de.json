@@ -1333,6 +1333,26 @@
         "Die Anbindung zur Auswahl im Kartenblatt und eine Ablehnung kommen ins Bild, auch wenn du nach unten gescrollt hattest.",
         "i18next wechselt auf 26.7.2 wegen GHSA-6jcc-5g8w-32mx."
       ]
+    },
+    "0.39.0": {
+      "lead": "HexDeck 0.39.0: vier neue Dienste fürs Lab und vierzehn Sicherheitskorrekturen in den Paketen des Frontends.",
+      "sections": [
+        {
+          "title": "Vier neue Dienste",
+          "body": "Vault und OpenBao (versiegelt oder nicht, aktiv oder Standby, die Secret Engines), LibreNMS (ausgefallene Geräte und aktive Alarme), Snipe-IT (Assets nach Zustand, fällige Audits, knapper Bestand) und Kanboard (offene und überfällige Aufgaben, das Board eines Projekts). Alle in Beta.",
+          "path": "System > Anbindungen"
+        },
+        {
+          "title": "Sicherheitsupdates",
+          "body": "DOMPurify und react-router wechseln auf Versionen, die fünf Hinweise beheben; vier Build-Werkzeuge werden für den Rest angehoben.",
+          "path": "System > Über"
+        }
+      ],
+      "smallTitle": "Kleinere Dinge",
+      "small": [
+        "Eine Anleitung, wie man ohne Compose-Datei wieder hineinkommt, auf TrueNAS, Unraid oder Portainer.",
+        "SiteWatcher als ausgearbeitetes Beispiel für die JSON-API-Karte."
+      ]
     }
   }
 }
