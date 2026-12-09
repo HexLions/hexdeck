@@ -699,6 +699,32 @@ Updated at every milestone.
   healthy datacenter. Checked against Consul 2.1.0 in dev mode running
   locally, with ACLs on, a failing, a warning and a passing check, and three
   kinds of token.
+- **Vault and OpenBao, state from the open endpoints.** The overview needs
+  no token: `/v1/sys/health` is asked for 200 in every state and its body
+  read, with `/v1/sys/seal-status` and, while unsealed, `/v1/sys/leader`
+  (which answers 500 when sealed). The secret engines card reads
+  `/v1/sys/mounts` with a token. Written from OpenBao v2.7.3's source and
+  Vault's `/sys/health` documentation. Not yet run against an instance.
+- **LibreNMS's device and alert lists, without a call per device.** Two
+  lists carry everything: `/api/v0/devices` and `/api/v0/alerts`, with the
+  token in `X-Auth-Token`. The API does not say since when a device is down,
+  so the card shows the last poll that found it up (`last_polled`, which a
+  failed poll does not write). Written from LibreNMS's source at 26.11.0
+  (routes, `api_functions.inc.php`, the device resource and the fault model).
+  Not yet run against an instance.
+- **Snipe-IT, from its source and without a running instance.** The state of
+  the assets comes from `/statuslabels` and from `/hardware` read with
+  `limit=1`, because deployed and ready to deploy are not labels. The audit
+  lists use `/hardware/audit/overdue` and `/due`, and the low-stock card the
+  list behind Snipe-IT's own alert bell. Written from v8.8.6, including its
+  errors that arrive as HTTP 200 and the 403s that are not about the token.
+  Not yet run against an installation.
+- **Kanboard's JSON-RPC API, read-only.** Written from Kanboard v1.2.58's
+  source (`jsonrpc.php`, `app/Api/`, the JSON-RPC library under `libs/`) and
+  its API documentation. Not yet run against an installation.
+- **What a user sees.** The whole instance with the application token or an
+  administrator; with any other user, its projects and the overdue tasks
+  assigned to it.
 - **The relationship with upstream, as upstream wants it.** DerKezorm said on
   [nexdeck#30](https://github.com/DerKezorm/nexdeck/issues/30) that nexdeck
   stays a solo project and takes no pull requests for adapters or engine work,

@@ -7,6 +7,21 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 
 ## Unreleased
 
+### Added
+
+- **Vault and OpenBao**: whether the server is sealed or not initialised
+  (red), whether this node is active or standby, its version, cluster and
+  leader, and the secret engines mounted, with an optional read-only token.
+  ⚠️ Beta.
+- **LibreNMS**: devices up, down, disabled and ignored with the active
+  alerts by severity, the devices that are down and how long ago each last
+  answered, and the active alerts with rule, device and severity. ⚠️ Beta.
+- **Snipe-IT**: assets by state (deployed, ready to deploy, pending, archived),
+  the assets overdue or due for an audit, and the consumables, accessories,
+  components, models and licenses running below their minimum. ⚠️ Beta.
+- **Kanboard**: open and overdue tasks, the tasks that are late and for how
+  long, and the columns of one project's board with their limits. ⚠️ Beta.
+
 ### Security
 
 - **DOMPurify 3.5.1** for GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j, and

@@ -1,0 +1,40 @@
+{
+  "system": {
+    "status": "ok",
+    "system": [{"local_ver": "26.11.0", "local_sha": "49d74d08e636521ceeb4d78b672ddec2a5ea8fdb", "db_schema": 330, "php_ver": "8.3.6",
+                "database_ver": "MariaDB 10.11.8", "rrdtool_ver": "1.7.2", "netsnmp_ver": "NET-SNMP 5.9.4"}],
+    "count": 1
+  },
+  "devices": {
+    "status": "ok",
+    "devices": [
+      {"device_id": 1, "hostname": "core-sw.local", "sysName": "core-sw", "display": "core-sw", "ip": "192.168.1.2", "status": 1, "status_reason": "",
+       "ignore": 0, "disabled": 0, "uptime": 1209600, "last_polled": "2026-12-09T10:00:03.000000Z", "os": "ios"},
+      {"device_id": 2, "hostname": "192.168.1.3", "sysName": "nas", "display": "192.168.1.3", "ip": null, "status": 1, "status_reason": "",
+       "ignore": 0, "disabled": 0, "uptime": 86400, "last_polled": "2026-12-09T10:00:05.000000Z", "os": "linux"},
+      {"device_id": 3, "hostname": "192.168.1.4", "sysName": "ap-attic", "display": "ap-attic", "ip": null, "status": 0, "status_reason": "icmp",
+       "ignore": 0, "disabled": 0, "uptime": 5000, "last_polled": "2026-12-09T07:00:00.000000Z", "os": "airos"},
+      {"device_id": 4, "hostname": "printer.local", "sysName": null, "display": "printer.local", "ip": null, "status": 0, "status_reason": "snmp",
+       "ignore": 0, "disabled": 0, "uptime": 0, "last_polled": "2026-12-09T09:35:00.000000Z", "os": "generic"},
+      {"device_id": 5, "hostname": "new.local", "sysName": null, "display": "new.local", "ip": null, "status": 0, "status_reason": "icmp,snmp",
+       "ignore": 0, "disabled": 0, "uptime": null, "last_polled": null, "os": null},
+      {"device_id": 6, "hostname": "old-router.local", "sysName": "old-router", "display": "old-router", "ip": null, "status": 0, "status_reason": "icmp",
+       "ignore": 0, "disabled": 1, "uptime": 0, "last_polled": "2026-11-01T10:00:00.000000Z", "os": "ios"},
+      {"device_id": 7, "hostname": "lab-sw.local", "sysName": "lab-sw", "display": "lab-sw", "ip": null, "status": 0, "status_reason": "icmp",
+       "ignore": 1, "disabled": 0, "uptime": 0, "last_polled": "2026-12-01T10:00:00.000000Z", "os": "ios"}
+    ],
+    "count": 7
+  },
+  "alerts": {
+    "status": "ok",
+    "alerts": [
+      {"hostname": "core-sw.local", "id": 21, "rule_id": 3, "device_id": 1, "state": 1, "alerted": 1, "open": 1, "severity": "warning", "name": "Port utilisation over 80%",
+       "first_seen": "2026-12-09 09:20:00", "last_seen": "2026-12-09 10:00:00", "timestamp": "2026-12-09 09:50:00", "details": {"rule": []}},
+      {"hostname": "192.168.1.4", "id": 22, "rule_id": 1, "device_id": 3, "state": 1, "alerted": 1, "open": 1, "severity": "critical", "name": "Devices up/down",
+       "first_seen": "2026-12-09 07:05:00", "last_seen": "2026-12-09 10:00:00", "timestamp": "2026-12-09 07:05:00", "details": {"rule": []}},
+      {"hostname": "192.168.1.3", "id": 23, "rule_id": 2, "device_id": 2, "state": 1, "alerted": 1, "open": 1, "severity": "critical", "name": "Disk usage over 90%",
+       "first_seen": "2026-12-08 10:00:00", "last_seen": "2026-12-09 10:00:00", "timestamp": "2026-12-08 10:00:00", "details": {"rule": []}}
+    ],
+    "count": 3
+  }
+}

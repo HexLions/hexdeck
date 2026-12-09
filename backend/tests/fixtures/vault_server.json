@@ -1,0 +1,115 @@
+{
+  "health_active": {
+    "initialized": true,
+    "sealed": false,
+    "standby": false,
+    "performance_standby": false,
+    "replication_performance_mode": "disabled",
+    "replication_dr_mode": "disabled",
+    "server_time_utc": 1796800000,
+    "version": "2.7.3",
+    "cluster_name": "vault-cluster-3f2a9c1d",
+    "cluster_id": "995f749a-9bc3-fbe0-a185-ccba6999fc73"
+  },
+  "health_standby": {
+    "initialized": true,
+    "sealed": false,
+    "standby": true,
+    "performance_standby": false,
+    "replication_performance_mode": "disabled",
+    "replication_dr_mode": "disabled",
+    "server_time_utc": 1796800000,
+    "version": "2.7.3",
+    "cluster_name": "vault-cluster-3f2a9c1d",
+    "cluster_id": "995f749a-9bc3-fbe0-a185-ccba6999fc73"
+  },
+  "health_sealed": {
+    "initialized": true,
+    "sealed": true,
+    "standby": true,
+    "replication_performance_mode": "unknown",
+    "replication_dr_mode": "unknown",
+    "server_time_utc": 1796800000,
+    "version": "2.7.3"
+  },
+  "health_uninitialized": {
+    "initialized": false,
+    "sealed": true,
+    "standby": false,
+    "replication_performance_mode": "disabled",
+    "replication_dr_mode": "disabled",
+    "server_time_utc": 1796800000,
+    "version": "2.7.3"
+  },
+  "seal_status": {
+    "type": "shamir",
+    "initialized": true,
+    "sealed": false,
+    "t": 3,
+    "n": 5,
+    "progress": 0,
+    "nonce": "",
+    "version": "2.7.3",
+    "commit_date": "2026-11-05T10:00:00Z",
+    "migration": false,
+    "cluster_name": "vault-cluster-3f2a9c1d",
+    "cluster_id": "995f749a-9bc3-fbe0-a185-ccba6999fc73",
+    "recovery_seal": false,
+    "storage_type": "raft",
+    "build_date": "2026-11-05T10:00:00Z"
+  },
+  "seal_status_sealed": {
+    "type": "shamir",
+    "initialized": true,
+    "sealed": true,
+    "t": 3,
+    "n": 5,
+    "progress": 2,
+    "nonce": "5c7f1a52-0a3e-4b8e-8d0c-0d3c1f6e9a11",
+    "version": "2.7.3",
+    "commit_date": "2026-11-05T10:00:00Z",
+    "migration": false,
+    "recovery_seal": false,
+    "storage_type": "raft",
+    "build_date": "2026-11-05T10:00:00Z"
+  },
+  "leader_active": {
+    "ha_enabled": true,
+    "is_self": true,
+    "active_time": "2026-12-01T08:15:00.123456789Z",
+    "leader_address": "http://192.168.1.20:8200",
+    "leader_cluster_address": "https://192.168.1.20:8201",
+    "raft_committed_index": 1204,
+    "raft_applied_index": 1204
+  },
+  "leader_standby": {
+    "ha_enabled": true,
+    "is_self": false,
+    "leader_address": "http://192.168.1.20:8200",
+    "leader_cluster_address": "https://192.168.1.20:8201"
+  },
+  "leader_none": {
+    "ha_enabled": true,
+    "is_self": false
+  },
+  "leader_no_ha": {
+    "ha_enabled": false
+  },
+  "mounts": {
+    "request_id": "0a1b2c3d-1111-2222-3333-444455556666",
+    "lease_id": "",
+    "renewable": false,
+    "lease_duration": 0,
+    "data": {
+      "cubbyhole/": {"type": "cubbyhole", "description": "per-token private secret storage", "accessor": "cubbyhole_1a2b3c4d", "local": true, "seal_wrap": false, "options": null},
+      "identity/": {"type": "identity", "description": "identity store", "accessor": "identity_5e6f7a8b", "local": false, "seal_wrap": false, "options": null},
+      "secret/": {"type": "kv", "description": "Application secrets", "accessor": "kv_9c0d1e2f", "local": false, "seal_wrap": false, "options": {"version": "2"}},
+      "legacy/": {"type": "kv", "description": "", "accessor": "kv_3a4b5c6d", "local": false, "seal_wrap": false, "options": {"version": "1"}},
+      "pki/": {"type": "pki", "description": "Internal   certificate\nauthority", "accessor": "pki_7e8f9a0b", "local": false, "seal_wrap": false, "options": {}},
+      "sys/": {"type": "system", "description": "system endpoints used for control, policy and debugging", "accessor": "system_1c2d3e4f", "local": false, "seal_wrap": true, "options": null}
+    },
+    "wrap_info": null,
+    "warnings": null,
+    "auth": null
+  }
+}
