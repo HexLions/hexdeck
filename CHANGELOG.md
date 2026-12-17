@@ -5,6 +5,22 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
+## Unreleased
+
+### Changed
+
+- **wger in kilograms or pounds.** Both wger cards get a Unit option (as in
+  wger, kilograms, pounds) and convert from the unit wger answers in. The
+  profile is read as often as the weigh-ins, so a switch to pounds no longer
+  shows pound values labelled kg for an hour, and pounds are recorded apart
+  from kilograms, so a chart never joins both. From nexdeck 1.13.0.
+
+### Security
+
+- Build and test tools only: **vite 7.3.8** (GHSA-p4f5-76q4-ffq7, a
+  development server reachable from the network could run code) and semver
+  6.3.2 and 7.8.6 (GHSA-rfgr-cjwv-66j6).
+
 ## 0.39.0 (2026-12-09)
 
 Four new services for the lab, fourteen security fixes in the frontend
