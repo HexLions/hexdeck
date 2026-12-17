@@ -7,6 +7,12 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 
 ## Unreleased
 
+### Added
+
+- **RackTemp overview card**: the warmest sensor, how many report, how many
+  are outside their limits, and the average humidity, red like the sensors
+  card as soon as one is.
+
 ### Changed
 
 - **wger in kilograms or pounds.** Both wger cards get a Unit option (as in

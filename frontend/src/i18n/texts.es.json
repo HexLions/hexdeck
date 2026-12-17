@@ -2950,7 +2950,9 @@
     "Paste the app password shown in Settings > Web interface / API and press \"Enable new app password\" there: until then Pi-hole keeps the old one. With two-factor sign-in on, only the app password works.": "Pega la contraseña de aplicación que aparece en Ajustes > Interfaz web / API y pulsa allí \"Enable new app password\": hasta entonces Pi-hole conserva la antigua. Con el inicio de sesión en dos pasos solo funciona la contraseña de aplicación.",
     "Pi-hole refused the session.": "Pi-hole rechazó la sesión.",
     "Check the app password in this connection.": "Comprueba la contraseña de aplicación en esta conexión.",
-    "The address of Pi-hole's web interface, such as http://pi.hole.": "La dirección de la interfaz web de Pi-hole, por ejemplo http://pi.hole."
+    "The address of Pi-hole's web interface, such as http://pi.hole.": "La dirección de la interfaz web de Pi-hole, por ejemplo http://pi.hole.",
+    "The warmest sensor, how many report and how many are outside their limits, and the average humidity.": "El sensor más caliente, cuántos informan y cuántos están fuera de sus límites, y la humedad media.",
+    "No sensor reports a temperature.": "Ningún sensor informa de una temperatura."
   },
   "labels": {
     "Private resources": "Recursos privados",

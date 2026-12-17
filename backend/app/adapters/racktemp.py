@@ -104,6 +104,16 @@ class RacktempAdapter(Adapter):
     )
     widgets = (
         WidgetType(
+            kind="overview",
+            label="Overview",
+            description="The warmest sensor, how many report and how many are outside their limits, and the average humidity.",
+            renderer="value",
+            default_size=(2, 2),
+            min_size=(1, 1),
+            refresh_seconds=60,
+            metrics=("warmest",),
+        ),
+        WidgetType(
             kind="sensors",
             label="Sensors",
             description="Every sensor with its temperature and humidity. Red when one is outside its limits or stopped reporting.",
@@ -159,6 +169,8 @@ class RacktempAdapter(Adapter):
                 raise AdapterError("RackTemp has no such sensor.", code="no_such_sensor",
                                    hint="Pick the sensor again in the card's settings.")
             return self._one(sensor)
+        if widget_kind == "overview":
+            return self._overview(sensors)
         return self._list(sensors)
 
     @staticmethod
@@ -184,6 +196,32 @@ class RacktempAdapter(Adapter):
         bad = sum(1 for item in items if item["status"] == "bad")
         return WidgetData(status="bad" if bad else ("ok" if items else "unknown"), items=items,
                           secondary=[{"label": "Sensors", "value": len(items)}, {"label": "Problems", "value": bad}])
+
+    @staticmethod
+    def _overview(sensors: list[dict[str, Any]]) -> WidgetData:
+        """The warmest sensor that reports, sensors online out of all, those with a problem, the average humidity.
+
+        Red as soon as one sensor is outside its limits or stopped reporting, as the sensors card is.
+        """
+        reporting = [one for one in sensors if one.get("online") == 1 and one.get("temperature") is not None]
+        problems = sum(1 for one in sensors if judged(one)[0] == "bad")
+        warmest = max(reporting, key=lambda one: one["temperature"], default=None)
+        humidities = [one["humidity"] for one in reporting if one.get("humidity") is not None]
+        secondary: list[dict[str, Any]] = [
+            {"label": "Online", "value": f"{len(reporting)}/{len(sensors)}"},
+            {"label": "Problems", "value": problems},
+        ]
+        if humidities:
+            secondary.append({"label": "Humidity", "value": round(sum(humidities) / len(humidities)), "unit": "%"})
+        if warmest is None:
+            return WidgetData(status="bad" if sensors else "unknown", primary={"label": "Warmest", "value": "?"},
+                              secondary=secondary, meta={"empty": "No sensor reports a temperature."})
+        return WidgetData(
+            status="bad" if problems else "ok",
+            primary={"label": warmest["name"], "value": round(warmest["temperature"], 1), "unit": "°C"},
+            secondary=secondary,
+            metrics={"warmest": warmest["temperature"]},
+        )
 
     @staticmethod
     def _one(sensor: dict[str, Any]) -> WidgetData:
@@ -215,6 +253,8 @@ class RacktempAdapter(Adapter):
         ]
         if widget_kind == "sensor":
             return self._one(next((one for one in sensors if one["id"] == options.get("sensor")), sensors[0]))
+        if widget_kind == "overview":
+            return self._overview(sensors)
         return self._list(sensors)
 
 
