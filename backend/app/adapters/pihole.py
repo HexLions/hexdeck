@@ -1,4 +1,27 @@
-"""Pi-hole v6 API: queries, blocking and a pause button."""
+"""Pi-hole v6 API: queries, blocking and a pause button.
+
+The app password (or the web password) buys a session at ``POST /api/auth``;
+its ``sid`` goes in a ``sid`` header on every call. Read in FTL's source at
+v6.9 (``src/api/auth.c``, ``src/config/password.c``, ``src/api/config.c``):
+
+⚠️ **Sessions are seats.** FTL keeps at most ``webserver.api.max_sessions``
+(16 by default), each valid for ``webserver.session.timeout`` (30 minutes)
+after its last use. A login while all are taken answers 429
+``api_seats_exceeded``, whatever the password. Every Test press and every save
+of the connection opened a session and left it behind, so a few attempts at a
+new password filled the seats and the right password then read as "rejected".
+A session is now handed back with ``DELETE /api/auth`` when its context ends.
+
+⚠️ **Changing settings logs everybody out.** A new app password (or any setting
+that invalidates sessions) deletes every session. A card that kept its ``sid``
+then got 401 on every read; the 401 was turned into "rejected credentials"
+before the re-login could happen, until the connection was saved again. A 401
+on a read now logs in once more.
+
+⚠️ Too many wrong passwords answer 429 ``rate_limiting``. With two-factor
+authentication on, the web password needs a TOTP code and is refused; the app
+password does not (``APPPASSWORD_CORRECT`` skips the TOTP check).
+"""
 
 from __future__ import annotations
 
@@ -42,23 +65,63 @@ class PiholeAdapter(Adapter):
         sid = ctx.cache.get("pihole_sid")
         if sid and not force:
             return sid
-        response = await ctx.request("POST", f"{base_url(config)}/api/auth", json_body={"password": config.get("password", "")}, verify=not config.get("insecure"))
-        payload = response.json() if response.status_code < 500 else {}
-        session = (payload.get("session") or {})
+        ctx.cache.pop("pihole_sid", None)
+        response = await ctx.request("POST", f"{base_url(config)}/api/auth", json_body={"password": config.get("password", "")},
+                                     verify=not config.get("insecure"), auth_errors=False)
+        try:
+            payload = response.json()
+        except ValueError:
+            payload = {}
+        payload = payload if isinstance(payload, dict) else {}
+        error = payload.get("error") if isinstance(payload.get("error"), dict) else {}
+        if response.status_code == 429 and error.get("key") == "api_seats_exceeded":
+            raise AdapterError("Pi-hole has no free API session left.", code="api_seats_exceeded",
+                               hint="Pi-hole keeps 16 sessions for 30 minutes each. Wait, end old ones under Settings > Web interface / API, "
+                                    "or raise webserver.api.max_sessions.")
+        if response.status_code == 429:
+            raise AdapterError("Pi-hole refuses logins for a moment after too many wrong passwords.", code="rate_limited",
+                               hint="Wait a minute, then check the app password.")
+        session = payload.get("session") if isinstance(payload.get("session"), dict) else {}
+        if response.status_code >= 500 or (response.status_code < 400 and not payload):
+            raise AdapterError(f"Pi-hole answered with HTTP {response.status_code}.", code="http_error",
+                               hint="The address of Pi-hole's web interface, such as http://pi.hole.")
         if response.status_code >= 400 or not session.get("valid"):
-            raise AuthFailed("Pi-hole rejected the app password.")
-        ctx.cache["pihole_sid"] = session.get("sid", "")
+            raise AuthFailed("Pi-hole rejected the app password.",
+                             hint="Paste the app password shown in Settings > Web interface / API and press \"Enable new app password\" there: "
+                                  "until then Pi-hole keeps the old one. With two-factor sign-in on, only the app password works.")
+        ctx.cache["pihole_sid"] = str(session.get("sid") or "")
         return ctx.cache["pihole_sid"]
 
-    async def _get(self, config: dict[str, Any], ctx: Context, path: str, cache: float = 10, retry: bool = True) -> Any:
-        sid = await self._session(config, ctx)
-        response = await ctx.request("GET", f"{base_url(config)}/api{path}", headers={"sid": sid}, verify=not config.get("insecure"), cache_seconds=cache)
-        if response.status_code == 401 and retry:
-            await self._session(config, ctx, force=True)
-            return await self._get(config, ctx, path, cache, retry=False)
-        if response.status_code >= 400:
-            raise AdapterError(f"Pi-hole answered with HTTP {response.status_code}.", code="http_error")
-        return response.json()
+    async def close(self, config: dict[str, Any], ctx: Context) -> None:
+        """Hand the session back, so it does not hold one of Pi-hole's seats for half an hour."""
+        sid = ctx.cache.pop("pihole_sid", None)
+        if sid:
+            await ctx.request("DELETE", f"{base_url(config)}/api/auth", headers={"sid": sid}, verify=not config.get("insecure"),
+                              auth_errors=False, timeout=3)
+
+    async def _call(self, config: dict[str, Any], ctx: Context, method: str, path: str, cache: float = 0,
+                    json_body: dict[str, Any] | None = None) -> Any:
+        """One call with the session, logging in once more when Pi-hole has ended it (401)."""
+        for attempt in (0, 1):
+            sid = await self._session(config, ctx, force=attempt == 1)
+            response = await ctx.request(method, f"{base_url(config)}/api{path}", headers={"sid": sid}, json_body=json_body,
+                                         verify=not config.get("insecure"), cache_seconds=cache, auth_errors=False)
+            if response.status_code == 401 and attempt == 0:
+                continue
+            if response.status_code in (401, 403):
+                raise AuthFailed("Pi-hole refused the session.", hint="Check the app password in this connection.")
+            if response.status_code >= 400:
+                raise AdapterError(f"Pi-hole answered with HTTP {response.status_code}.", code="http_error")
+            try:
+                return response.json() if response.content else {}
+            except ValueError as failure:
+                raise AdapterError("Pi-hole did not answer with JSON.", code="not_json",
+                                   hint="The address of Pi-hole's web interface, such as http://pi.hole.") from failure
+        return {}
+
+    async def _get(self, config: dict[str, Any], ctx: Context, path: str, cache: float = 10) -> Any:
+        answer = await self._call(config, ctx, "GET", path, cache=cache)
+        return answer if isinstance(answer, dict) else {}
 
     async def test(self, config: dict[str, Any], ctx: Context) -> str:
         info = await self._get(config, ctx, "/info/version", cache=0)
@@ -89,13 +152,10 @@ class PiholeAdapter(Adapter):
     async def action(self, widget_kind: str, action_id: str, params: dict[str, Any], config: dict[str, Any], options: dict[str, Any], ctx: Context) -> str:
         if action_id not in ("enable", "disable"):
             raise AdapterError("Unknown action.", code="no_such_action")
-        sid = await self._session(config, ctx)
         body: dict[str, Any] = {"blocking": action_id == "enable"}
         if action_id == "disable":
             body["timer"] = int(params.get("timer") or 300)
-        response = await ctx.request("POST", f"{base_url(config)}/api/dns/blocking", json_body=body, headers={"sid": sid}, verify=not config.get("insecure"))
-        if response.status_code >= 400:
-            raise AdapterError(f"Pi-hole answered with HTTP {response.status_code}.", code="http_error")
+        await self._call(config, ctx, "POST", "/dns/blocking", json_body=body)
         return "Blocking enabled." if action_id == "enable" else "Blocking paused for five minutes."
 
     def demo(self, widget_kind: str, options: dict[str, Any], tick: int) -> WidgetData:

@@ -48,7 +48,8 @@
       "nexpulse_busy": "nexpulse misst gerade schon. Die Karte zeigt das Ergebnis, sobald der Test fertig ist.",
       "nexpulse_source_off": "Diese Quelle ist in nexpulse abgeschaltet. Schalte sie dort ein oder wähle in den Karteneinstellungen eine andere Quelle.",
       "nexpulse_source_unknown": "nexpulse kennt diese Quelle nicht. Wähle in den Karteneinstellungen eine andere.",
-      "nexpulse_bad_range": "nexpulse kennt diesen Zeitraum nicht. Wähle in den Karteneinstellungen einen anderen."
+      "nexpulse_bad_range": "nexpulse kennt diesen Zeitraum nicht. Wähle in den Karteneinstellungen einen anderen.",
+      "api_seats_exceeded": "Pi-hole hat keine freie API-Sitzung mehr."
     },
     "card": {},
     "cardTerms": {}

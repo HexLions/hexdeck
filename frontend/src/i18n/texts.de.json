@@ -2943,7 +2943,14 @@
     "This project has no column or no swimlane.": "Dieses Projekt hat keine Spalte oder keine Swimlane.",
     "This user is not an administrator: only the overdue tasks assigned to it are counted.": "Dieser Benutzer ist kein Administrator: Nur die ihm zugewiesenen überfälligen Aufgaben werden gezählt.",
     "This user is not an administrator: only the tasks assigned to it are listed.": "Dieser Benutzer ist kein Administrator: Nur die ihm zugewiesenen Aufgaben werden aufgelistet.",
-    "Open tasks are counted in a limited number of projects only.": "Offene Aufgaben werden nur in einer begrenzten Anzahl von Projekten gezählt."
+    "Open tasks are counted in a limited number of projects only.": "Offene Aufgaben werden nur in einer begrenzten Anzahl von Projekten gezählt.",
+    "Pi-hole keeps 16 sessions for 30 minutes each. Wait, end old ones under Settings > Web interface / API, or raise webserver.api.max_sessions.": "Pi-hole hält 16 Sitzungen für je 30 Minuten. Warte, beende alte unter Einstellungen > Weboberfläche / API, oder erhöhe webserver.api.max_sessions.",
+    "Pi-hole refuses logins for a moment after too many wrong passwords.": "Pi-hole lehnt Anmeldungen nach zu vielen falschen Passwörtern kurz ab.",
+    "Wait a minute, then check the app password.": "Warte eine Minute und prüfe dann das App-Passwort.",
+    "Paste the app password shown in Settings > Web interface / API and press \"Enable new app password\" there: until then Pi-hole keeps the old one. With two-factor sign-in on, only the app password works.": "Füge das unter Einstellungen > Weboberfläche / API gezeigte App-Passwort ein und drücke dort \"Enable new app password\": bis dahin behält Pi-hole das alte. Mit Zwei-Faktor-Anmeldung funktioniert nur das App-Passwort.",
+    "Pi-hole refused the session.": "Pi-hole hat die Sitzung abgelehnt.",
+    "Check the app password in this connection.": "Prüfe das App-Passwort in dieser Anbindung.",
+    "The address of Pi-hole's web interface, such as http://pi.hole.": "Die Adresse der Weboberfläche von Pi-hole, etwa http://pi.hole."
   },
   "labels": {
     "Jobs": "Jobs",

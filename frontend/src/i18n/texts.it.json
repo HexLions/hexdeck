@@ -2943,7 +2943,14 @@
     "This project has no column or no swimlane.": "Questo progetto non ha colonne o non ha corsie.",
     "This user is not an administrator: only the overdue tasks assigned to it are counted.": "Questo utente non è un amministratore: vengono contate solo le attività in ritardo assegnate a lui.",
     "This user is not an administrator: only the tasks assigned to it are listed.": "Questo utente non è un amministratore: vengono elencate solo le attività assegnate a lui.",
-    "Open tasks are counted in a limited number of projects only.": "Le attività aperte sono contate solo in un numero limitato di progetti."
+    "Open tasks are counted in a limited number of projects only.": "Le attività aperte sono contate solo in un numero limitato di progetti.",
+    "Pi-hole keeps 16 sessions for 30 minutes each. Wait, end old ones under Settings > Web interface / API, or raise webserver.api.max_sessions.": "Pi-hole tiene 16 sessioni per 30 minuti ciascuna. Aspetta, chiudi quelle vecchie in Impostazioni > Interfaccia web / API, oppure aumenta webserver.api.max_sessions.",
+    "Pi-hole refuses logins for a moment after too many wrong passwords.": "Pi-hole rifiuta gli accessi per un momento dopo troppe password sbagliate.",
+    "Wait a minute, then check the app password.": "Aspetta un minuto, poi controlla la password dell'app.",
+    "Paste the app password shown in Settings > Web interface / API and press \"Enable new app password\" there: until then Pi-hole keeps the old one. With two-factor sign-in on, only the app password works.": "Incolla la password dell'app mostrata in Impostazioni > Interfaccia web / API e premi lì \"Enable new app password\": fino ad allora Pi-hole tiene quella vecchia. Con l'accesso a due fattori attivo funziona solo la password dell'app.",
+    "Pi-hole refused the session.": "Pi-hole ha rifiutato la sessione.",
+    "Check the app password in this connection.": "Controlla la password dell'app in questa connessione.",
+    "The address of Pi-hole's web interface, such as http://pi.hole.": "L'indirizzo dell'interfaccia web di Pi-hole, ad esempio http://pi.hole."
   },
   "labels": {
     "Jobs": "Job",
