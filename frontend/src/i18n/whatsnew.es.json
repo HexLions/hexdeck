@@ -583,6 +583,26 @@
         "Una guía para volver a entrar sin archivo compose, en TrueNAS, Unraid o Portainer.",
         "SiteWatcher como ejemplo completo para la tarjeta JSON API."
       ]
+    },
+    "0.39.1": {
+      "lead": "HexDeck 0.39.1: Pi-hole vuelve a aceptar una nueva contraseña de aplicación, una vista general de RackTemp, y wger en kilos o libras.",
+      "sections": [
+        {
+          "title": "Pi-hole tras una nueva contraseña de aplicación",
+          "body": "Pi-hole cierra todas las sesiones cuando cambian sus ajustes. Ahora las tarjetas vuelven a iniciar sesión en lugar de mostrar credenciales rechazadas, y HexDeck devuelve sus sesiones, así que probar una conexión ya no agota los dieciséis puestos de Pi-hole. Los puestos llenos y demasiadas contraseñas erróneas dicen cada uno lo que son.",
+          "path": "Sistema > Conexiones"
+        },
+        {
+          "title": "Vista general de RackTemp",
+          "body": "Una tarjeta con el sensor más caliente, cuántos informan, cuántos están fuera de sus límites y la humedad media.",
+          "path": "Sistema > Conexiones"
+        }
+      ],
+      "smallTitle": "Cosas más pequeñas",
+      "small": [
+        "wger muestra los pesos en kilos o libras.",
+        "vite y semver pasan a versiones que corrigen nuevos avisos en las herramientas de compilación."
+      ]
     }
   }
 }

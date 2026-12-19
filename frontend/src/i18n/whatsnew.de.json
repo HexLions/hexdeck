@@ -1353,6 +1353,26 @@
         "Eine Anleitung, wie man ohne Compose-Datei wieder hineinkommt, auf TrueNAS, Unraid oder Portainer.",
         "SiteWatcher als ausgearbeitetes Beispiel für die JSON-API-Karte."
       ]
+    },
+    "0.39.1": {
+      "lead": "HexDeck 0.39.1: Pi-hole nimmt ein neues App-Passwort wieder an, eine RackTemp-Übersicht, und wger in Kilogramm oder Pfund.",
+      "sections": [
+        {
+          "title": "Pi-hole nach einem neuen App-Passwort",
+          "body": "Pi-hole beendet alle Sitzungen, wenn sich seine Einstellungen ändern. Die Karten melden sich jetzt neu an, statt abgelehnte Zugangsdaten zu zeigen, und HexDeck gibt seine Sitzungen zurück, sodass das Testen einer Anbindung die sechzehn Plätze von Pi-hole nicht mehr aufbraucht. Volle Plätze und zu viele falsche Passwörter sagen jeweils, was sie sind.",
+          "path": "System > Anbindungen"
+        },
+        {
+          "title": "RackTemp-Übersicht",
+          "body": "Eine Karte mit dem wärmsten Sensor, wie viele melden, wie viele außerhalb ihrer Grenzen liegen, und der mittleren Luftfeuchtigkeit.",
+          "path": "System > Anbindungen"
+        }
+      ],
+      "smallTitle": "Kleinere Dinge",
+      "small": [
+        "wger zeigt Gewichte in Kilogramm oder Pfund.",
+        "vite und semver wechseln auf Versionen, die neue Hinweise in den Build-Werkzeugen beheben."
+      ]
     }
   }
 }
