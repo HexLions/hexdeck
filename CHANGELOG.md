@@ -5,7 +5,10 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
-## Unreleased
+## 0.39.1 (2026-12-19)
+
+Pi-hole takes a new app password again, a RackTemp overview card, and wger
+in kilograms or pounds.
 
 ### Added
 
