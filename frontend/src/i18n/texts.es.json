@@ -2943,7 +2943,16 @@
     "This project has no column or no swimlane.": "Este proyecto no tiene columnas o no tiene carriles.",
     "This user is not an administrator: only the overdue tasks assigned to it are counted.": "Este usuario no es administrador: solo se cuentan las tareas vencidas asignadas a él.",
     "This user is not an administrator: only the tasks assigned to it are listed.": "Este usuario no es administrador: solo se enumeran las tareas asignadas a él.",
-    "Open tasks are counted in a limited number of projects only.": "Las tareas abiertas se cuentan solo en un número limitado de proyectos."
+    "Open tasks are counted in a limited number of projects only.": "Las tareas abiertas se cuentan solo en un número limitado de proyectos.",
+    "Pi-hole keeps 16 sessions for 30 minutes each. Wait, end old ones under Settings > Web interface / API, or raise webserver.api.max_sessions.": "Pi-hole guarda 16 sesiones durante 30 minutos cada una. Espera, cierra las antiguas en Ajustes > Interfaz web / API, o aumenta webserver.api.max_sessions.",
+    "Pi-hole refuses logins for a moment after too many wrong passwords.": "Pi-hole rechaza los inicios de sesión un momento tras demasiadas contraseñas erróneas.",
+    "Wait a minute, then check the app password.": "Espera un minuto y luego comprueba la contraseña de aplicación.",
+    "Paste the app password shown in Settings > Web interface / API and press \"Enable new app password\" there: until then Pi-hole keeps the old one. With two-factor sign-in on, only the app password works.": "Pega la contraseña de aplicación que aparece en Ajustes > Interfaz web / API y pulsa allí \"Enable new app password\": hasta entonces Pi-hole conserva la antigua. Con el inicio de sesión en dos pasos solo funciona la contraseña de aplicación.",
+    "Pi-hole refused the session.": "Pi-hole rechazó la sesión.",
+    "Check the app password in this connection.": "Comprueba la contraseña de aplicación en esta conexión.",
+    "The address of Pi-hole's web interface, such as http://pi.hole.": "La dirección de la interfaz web de Pi-hole, por ejemplo http://pi.hole.",
+    "The warmest sensor, how many report and how many are outside their limits, and the average humidity.": "El sensor más caliente, cuántos informan y cuántos están fuera de sus límites, y la humedad media.",
+    "No sensor reports a temperature.": "Ningún sensor informa de una temperatura."
   },
   "labels": {
     "Private resources": "Recursos privados",

@@ -48,7 +48,8 @@
       "nexpulse_busy": "nexpulse sta già eseguendo un test. La card lo mostra appena finisce.",
       "nexpulse_source_off": "Questa sorgente è disattivata in nexpulse. Attivala lì, oppure scegli un'altra sorgente nelle impostazioni della card.",
       "nexpulse_source_unknown": "nexpulse non conosce questa sorgente. Scegline un'altra nelle impostazioni della card.",
-      "nexpulse_bad_range": "nexpulse non conosce questo periodo. Scegline un altro nelle impostazioni della card."
+      "nexpulse_bad_range": "nexpulse non conosce questo periodo. Scegline un altro nelle impostazioni della card.",
+      "api_seats_exceeded": "Pi-hole non ha più sessioni API libere."
     },
     "card": {},
     "cardTerms": {}

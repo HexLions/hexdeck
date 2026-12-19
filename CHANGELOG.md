@@ -7,6 +7,12 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 
 ## Unreleased
 
+### Added
+
+- **RackTemp overview card**: the warmest sensor, how many report, how many
+  are outside their limits, and the average humidity, red like the sensors
+  card as soon as one is.
+
 ### Changed
 
 - **wger in kilograms or pounds.** Both wger cards get a Unit option (as in
@@ -14,6 +20,17 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   profile is read as often as the weigh-ins, so a switch to pounds no longer
   shows pound values labelled kg for an hour, and pounds are recorded apart
   from kilograms, so a chart never joins both. From nexdeck 1.13.0.
+
+### Fixed
+
+- **Pi-hole after a new app password.** Pi-hole ends every session when its
+  settings change, a new app password included; the cards kept the old one
+  and showed "rejected credentials" until the connection was saved again.
+  A read that Pi-hole refuses with 401 now logs in once more. Every Test press
+  and every save also left a session behind for 30 minutes, and Pi-hole keeps
+  only 16: with them taken, the right password read as wrong. Sessions are
+  handed back now, and full seats, too many wrong passwords and a wrong
+  password each say what they are.
 
 ### Security
 

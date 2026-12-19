@@ -41,6 +41,23 @@ async def test_the_connection_test_asks_for_no_key() -> None:
 
 
 @respx.mock
+async def test_the_overview_names_the_warmest_and_counts_the_problems() -> None:
+    _racktemp()
+    data = await get_adapter("racktemp").fetch("overview", CONFIG, {}, _ctx())
+    assert data.status == "bad"
+    assert data.primary == {"label": "Rack top", "value": 31.4, "unit": "°C"}
+    assert {row["label"]: row["value"] for row in data.secondary} == {"Online": "2/3", "Problems": 2, "Humidity": 47}
+    assert data.metrics == {"warmest": 31.4}
+
+
+def test_an_overview_without_a_reading_says_so() -> None:
+    from app.adapters.racktemp import RacktempAdapter
+
+    data = RacktempAdapter._overview([{"id": "a", "name": "Attic", "location": "", "online": 0}])
+    assert data.status == "bad" and data.meta["empty"] == "No sensor reports a temperature."
+
+
+@respx.mock
 async def test_every_sensor_against_its_limits() -> None:
     _racktemp()
     data = await get_adapter("racktemp").fetch("sensors", CONFIG, {}, _ctx())
@@ -94,7 +111,7 @@ def test_an_offline_sensor_with_an_old_reading() -> None:
     assert data.items[0]["subtitle"] == "Offline" and data.items[0]["status"] == "bad"
 
 
-@pytest.mark.parametrize("kind", ["sensors", "sensor"])
+@pytest.mark.parametrize("kind", ["overview", "sensors", "sensor"])
 def test_every_card_has_a_demo(kind: str) -> None:
     data = get_adapter("racktemp").demo(kind, {"sensor": "closet"}, 3)
     assert data.primary or data.items

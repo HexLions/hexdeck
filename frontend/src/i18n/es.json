@@ -48,7 +48,8 @@
       "nexpulse_source_off": "Esta fuente está desactivada en nexpulse. Actívala allí, o elige otra fuente en los ajustes de la tarjeta.",
       "nexpulse_source_unknown": "nexpulse no conoce esta fuente. Elige otra en los ajustes de la tarjeta.",
       "nexpulse_bad_range": "nexpulse no conoce este periodo. Elige otro en los ajustes de la tarjeta.",
-      "rate_limited": "Se ha agotado el límite por hora de GitHub. Añade un token de acceso personal a la conexión de GitHub, o espera a que cambie la hora."
+      "rate_limited": "Se ha agotado el límite por hora de GitHub. Añade un token de acceso personal a la conexión de GitHub, o espera a que cambie la hora.",
+      "api_seats_exceeded": "Pi-hole no tiene ninguna sesión de API libre."
     },
     "card": {},
     "cardTerms": {}
