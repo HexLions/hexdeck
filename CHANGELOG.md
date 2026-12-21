@@ -5,6 +5,18 @@ All notable changes to HexDeck, which carries on the numbering of
 up to and including 0.16.0 is nexdeck's own history, kept here as it was.
 The format follows Keep a Changelog; the project uses semantic versioning.
 
+## Unreleased
+
+### Added
+
+- **Silo, in beta.** What is playing on a Silo server, with every user's
+  streams and their posters, how many movies, series and items its library
+  holds, and its libraries with a scan of one or of all, also from a button.
+  Needs an administrator's API key and Silo's own address (port 8090), not
+  its Jellyfin port. Only the posters Silo signs are fetched with the key;
+  any other picture path is refused. Built from Silo's API before its 1.0.
+  From nexdeck 1.14.0.
+
 ## 0.39.1 (2026-12-19)
 
 Pi-hole takes a new app password again, a RackTemp overview card, and wger
