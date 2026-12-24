@@ -26,6 +26,12 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   last stays. The month is recorded apart for each unit, so a chart never
   joins both. From nexdeck 1.15.0.
 
+### Security
+
+- **parse5 8.1.1**, for GHSA-wp8c-jm64-5g84 (a denial of service through
+  incorrect low-surrogate pairing), with entities 9 that it needs. Only the
+  frontend tests use it. From nexdeck 1.15.0.
+
 ## 0.39.1 (2026-12-19)
 
 Pi-hole takes a new app password again, a RackTemp overview card, and wger
