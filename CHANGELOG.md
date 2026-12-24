@@ -17,6 +17,15 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   any other picture path is refused. Built from Silo's API before its 1.0.
   From nexdeck 1.14.0.
 
+### Changed
+
+- **Dawarich in kilometres or miles.** Both Dawarich cards get a Unit option
+  (as in Dawarich, kilometres, miles), read the unit from the account's
+  settings and convert, since Dawarich's API answers in kilometres whatever
+  the account is set to. When the settings cannot be read, the unit named
+  last stays. The month is recorded apart for each unit, so a chart never
+  joins both. From nexdeck 1.15.0.
+
 ## 0.39.1 (2026-12-19)
 
 Pi-hole takes a new app password again, a RackTemp overview card, and wger
