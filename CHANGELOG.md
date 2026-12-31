@@ -41,6 +41,13 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 - **parse5 8.1.1**, for GHSA-wp8c-jm64-5g84 (a denial of service through
   incorrect low-surrogate pairing), with entities 9 that it needs. Only the
   frontend tests use it. From nexdeck 1.15.0.
+- **glob 15.0.20 and minimatch 11.0.31**, for GHSA-ph72-6qx5-m2gq and
+  GHSA-w4g8-mp59-hhc3 (glob ignore patterns that let matches through) and
+  GHSA-69rp-mmxg-f33g, GHSA-p9q2-3w37-w9wr and GHSA-x3pc-7mcg-p4r2 (memory
+  and CPU use of minimatch patterns). Only the build and the linter use them.
+- **deepmerge and picomatch** are still accepted by the dependency audit,
+  until 31.03.2027: neither has a fixed version yet, and both are reached
+  only by build and test tools with HexDeck's own options.
 
 ## 0.39.1 (2026-12-19)
 
