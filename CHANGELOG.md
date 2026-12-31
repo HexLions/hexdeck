@@ -26,6 +26,16 @@ The format follows Keep a Changelog; the project uses semantic versioning.
   last stays. The month is recorded apart for each unit, so a chart never
   joins both. From nexdeck 1.15.0.
 
+### Fixed
+
+- **Pocket ID 3.** Pocket ID 3 moved its user list and its audit log to new
+  addresses, so both cards and the connection test failed after the upgrade.
+  HexDeck asks for the new ones first and falls back to those of Pocket ID 2,
+  so both versions work, and it notices when Pocket ID is upgraded while
+  HexDeck keeps running. A key that lacks a permission is now told which one:
+  Users needs `users:read`, Recent sign-ins `audit-logs:read`.
+  From nexdeck 1.15.1.
+
 ### Security
 
 - **parse5 8.1.1**, for GHSA-wp8c-jm64-5g84 (a denial of service through
