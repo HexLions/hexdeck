@@ -1,0 +1,12 @@
+{"ok": true, "result": {
+ "health": {"cpu": {"percent": 7.5}, "mem": {"available": 310378496, "percent": 38.1, "total": 501362688},
+            "temp": {"cpu": 52.1},
+            "throttling": {"ignore_past": false, "raw_flags": 0, "parsed_flags": {
+              "freq_capped": {"now": false, "past": false}, "throttled": {"now": false, "past": false},
+              "undervoltage": {"now": false, "past": false}}}},
+ "meta": {"server": {"host": "pikvm.local"}},
+ "system": {"kernel": {"machine": "aarch64", "release": "6.6.45-1-rpi", "system": "Linux", "version": "#1 SMP PREEMPT"},
+            "kvmd": {"version": "4.250"},
+            "platform": {"base": "Raspberry Pi 4 Model B Rev 1.5", "board": "rpi4", "model": "v3", "serial": "10000000ABCDEF01", "type": "rpi", "video": "hdmi"},
+            "streamer": {"app": "ustreamer", "features": {"H264": true, "HWH264": false}, "version": "6.37"}},
+ "uptime": {"parts": {"days": 9, "hours": 1, "minutes": 0, "seconds": 0}, "total": 781200}}}

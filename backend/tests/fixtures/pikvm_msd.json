@@ -1,0 +1,4 @@
+{"ok": true, "result": {"busy": false, "enabled": true, "online": true,
+ "drive": {"cdrom": true, "connected": true, "rw": false,
+           "image": {"cdromable": true, "complete": true, "in_storage": true, "mod_ts": 1760000000.0, "name": "debian-13-netinst.iso", "removable": false, "size": 794820608, "url": null, "writable": false, "proto": "storage"}},
+ "storage": {"downloading": null, "images": {}, "parts": {"": {"free": 20000000000, "size": 30000000000, "writable": true}}, "uploading": null}}}
