@@ -1373,6 +1373,27 @@
         "wger zeigt Gewichte in Kilogramm oder Pfund.",
         "vite und semver wechseln auf Versionen, die neue Hinweise in den Build-Werkzeugen beheben."
       ]
+    },
+    "0.40.0": {
+      "lead": "HexDeck 0.40.0: sechs neue Dienste, Pocket ID 3, und Loopback in jeder Schreibweise abgelehnt.",
+      "sections": [
+        {
+          "title": "Sechs neue Dienste",
+          "body": "Plausible und Matomo (Besucher jetzt, die Zahlen von heute, meistbesuchte Seiten), Icinga (die Probleme, um die sich niemand kümmert), PiKVM (der Rechner, den es steuert, nur lesend), Ghost (Beiträge, Mitglieder, Newsletter) und Silo (was läuft, die Bibliothek und ein Scan). Alle in Beta.",
+          "path": "System > Anbindungen"
+        },
+        {
+          "title": "Jede Schreibweise einer Adresse",
+          "body": "Loopback und die Metadaten-Adresse der Cloud werden abgelehnt, wie auch immer sie geschrieben sind, etwa 127.1 oder 2130706433, in Benachrichtigungskanälen, Erreichbarkeitsprüfungen und Weiterleitungen.",
+          "path": "System > Anbindungen"
+        }
+      ],
+      "smallTitle": "Kleinere Dinge",
+      "small": [
+        "Pocket ID 3 funktioniert mit beiden Karten; Pocket ID 2 weiterhin.",
+        "Dawarich zeigt Strecken in Kilometern oder Meilen.",
+        "glob, minimatch und parse5 wechseln auf Versionen, die neue Hinweise beheben."
+      ]
     }
   }
 }

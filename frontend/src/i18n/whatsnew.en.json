@@ -1373,6 +1373,27 @@
         "wger shows weights in kilograms or pounds.",
         "vite and semver move to versions that fix new advisories in the build tools."
       ]
+    },
+    "0.40.0": {
+      "lead": "HexDeck 0.40.0: six new services, Pocket ID 3, and loopback refused in every spelling.",
+      "sections": [
+        {
+          "title": "Six new services",
+          "body": "Plausible and Matomo (visitors now, today's figures, top pages), Icinga (the problems nobody has handled), PiKVM (the host it controls, read-only), Ghost (posts, members, newsletters) and Silo (what is playing, the library and a scan). All in beta.",
+          "path": "System > Connections"
+        },
+        {
+          "title": "Every spelling of an address",
+          "body": "Loopback and the cloud metadata address are refused however they are written, such as 127.1 or 2130706433, in notification channels, reachability checks and redirects.",
+          "path": "System > Connections"
+        }
+      ],
+      "smallTitle": "Smaller things",
+      "small": [
+        "Pocket ID 3 works with both cards; Pocket ID 2 still does.",
+        "Dawarich shows distances in kilometres or miles.",
+        "glob, minimatch and parse5 move to versions that fix new advisories."
+      ]
     }
   }
 }
