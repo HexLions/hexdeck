@@ -51,6 +51,14 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 
 ### Security
 
+- **Every spelling of an address counts.** HexDeck refused loopback and the
+  cloud metadata address only in their usual spelling, so `127.1`,
+  `2130706433`, `0x7f000001`, `0.0.0.0`, `[::ffff:127.0.0.1]`, wide digits and
+  a dot at the end reached the server itself from a member's notification
+  channel or reachability check, and `2852039166` (169.254.169.254) the
+  metadata service from any address. They are read now the way the resolver
+  reads them, on every hop of a redirect and in the TCP and ping checks.
+  From nexdeck 1.15.2.
 - **parse5 8.1.1**, for GHSA-wp8c-jm64-5g84 (a denial of service through
   incorrect low-surrogate pairing), with entities 9 that it needs. Only the
   frontend tests use it. From nexdeck 1.15.0.

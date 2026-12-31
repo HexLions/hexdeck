@@ -8,6 +8,7 @@ threshold an outage is opened and announced, and the recovery closes it.
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import logging
 import platform
 import time
@@ -71,6 +72,15 @@ async def check_http(target: str, timeout: float, expect_status: int, insecure: 
     return response.status_code < 500, latency, f"HTTP {response.status_code}"
 
 
+def _as_url(host: str) -> str:
+    """A host as the guard reads it. ⚠️ An IPv6 address without brackets would be cut at its first colon."""
+    host = host.strip()
+    try:
+        return f"http://[{ipaddress.IPv6Address(host)}]"
+    except ValueError:
+        return f"http://{host}"
+
+
 async def check_tcp(target: str, timeout: float) -> tuple[bool, int, str]:
     host, _, port = target.rpartition(":")
     if not host or not port.isdigit():
@@ -78,7 +88,7 @@ async def check_tcp(target: str, timeout: float) -> tuple[bool, int, str]:
     # ⚠️ These two do not go through httpx, so the client hook never sees them.
     # The address of a check is set by anyone who may edit the board.
     try:
-        guard_member_target(f"http://{host.strip()}")
+        guard_member_target(_as_url(host))
     except AdapterError as barred:
         return False, 0, barred.message
     started = time.perf_counter()
@@ -92,7 +102,7 @@ async def check_tcp(target: str, timeout: float) -> tuple[bool, int, str]:
 
 async def check_ping(target: str, timeout: float) -> tuple[bool, int, str]:
     try:
-        guard_member_target(f"http://{target.strip()}")
+        guard_member_target(_as_url(target))
     except AdapterError as barred:
         return False, 0, barred.message
     count_flag = "-n" if platform.system() == "Windows" else "-c"
