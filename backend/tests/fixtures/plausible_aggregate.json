@@ -1,0 +1,5 @@
+{
+  "results": [{"dimensions": [], "metrics": [588, 1009, 61, 94]}],
+  "meta": {},
+  "query": {"site_id": "example.local", "metrics": ["visitors", "pageviews", "bounce_rate", "visit_duration"], "date_range": "day", "dimensions": [], "filters": [], "order_by": [["visitors", "desc"]], "pagination": {"limit": 10000, "offset": 0}, "include": {}}
+}

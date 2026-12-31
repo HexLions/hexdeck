@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"dimensions": ["/"], "metrics": [412, 530]},
+    {"dimensions": ["/blog/self-hosting-notes"], "metrics": [203, 231]},
+    {"dimensions": ["/about"], "metrics": [64, 66]}
+  ],
+  "meta": {},
+  "query": {"site_id": "example.local", "metrics": ["visitors", "pageviews"], "date_range": "day", "dimensions": ["event:page"], "filters": [], "order_by": [["visitors", "desc"]], "pagination": {"limit": 10, "offset": 0}, "include": {}}
+}
