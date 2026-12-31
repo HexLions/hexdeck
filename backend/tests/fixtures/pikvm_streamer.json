@@ -1,0 +1,10 @@
+{"ok": true, "result": {"applied": {"resolution": {"height": 1080, "width": 1920}},
+ "features": {"h264": true, "quality": true, "resolution": true},
+ "limits": {"desired_fps": {"max": 70, "min": 0}},
+ "params": {"desired_fps": 30, "quality": 80},
+ "snapshot": {"saved": null},
+ "streamer": {"encoder": {"quality": 80, "type": "CPU"},
+              "h264": {"bitrate": 5000, "fps": 30, "gop": 30, "online": true},
+              "instance_id": "",
+              "source": {"captured_fps": 30, "desired_fps": 30, "online": true, "resolution": {"height": 1080, "width": 1920}},
+              "stream": {"clients": 1, "clients_stat": {}, "queued_fps": 30}}}}

@@ -1,0 +1,42 @@
+{
+ "results": [
+  {
+   "attrs": {
+    "acknowledgement": 0.0,
+    "display_name": "nas-2",
+    "downtime_depth": 0.0,
+    "handled": false,
+    "last_check_result": {
+     "output": "PING CRITICAL - Packet loss = 100%\nsecond line",
+     "state": 1.0
+    },
+    "last_state_change": 1700000000.5,
+    "name": "nas-2",
+    "state": 1.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "nas-2",
+   "type": "Host"
+  },
+  {
+   "attrs": {
+    "acknowledgement": 1.0,
+    "display_name": "printer",
+    "downtime_depth": 0.0,
+    "handled": true,
+    "last_check_result": {
+     "output": "PING CRITICAL - Packet loss = 100%",
+     "state": 1.0
+    },
+    "last_state_change": 0.0,
+    "name": "printer",
+    "state": 1.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "printer",
+   "type": "Host"
+  }
+ ]
+}
