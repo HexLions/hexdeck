@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import ModuleType
 
@@ -47,13 +47,14 @@ def test_every_accepted_advisory_names_its_package_a_reason_and_an_end() -> None
 
 def test_the_accepted_advisory_lets_the_run_stay_green(audit: ModuleType, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     _answers(audit, monkeypatch, {"npm": {"deepmerge 4.3.1": ["GHSA-gcqx-w48m-w2h4"]}})
-    assert audit.main(date(2026, 11, 1)) == 0
-    assert "accepted until 2026-12-31" in capsys.readouterr().out
+    until = audit.ACCEPTED["GHSA-gcqx-w48m-w2h4"].until
+    assert audit.main(until) == 0
+    assert f"accepted until {until.isoformat()}" in capsys.readouterr().out
 
 
 def test_after_its_day_the_same_advisory_is_red_again(audit: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
     _answers(audit, monkeypatch, {"npm": {"deepmerge 4.3.1": ["GHSA-gcqx-w48m-w2h4"]}})
-    assert audit.main(date(2027, 1, 1)) == 1
+    assert audit.main(audit.ACCEPTED["GHSA-gcqx-w48m-w2h4"].until + timedelta(days=1)) == 1
 
 
 def test_the_same_id_on_another_package_still_counts(audit: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:

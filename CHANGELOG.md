@@ -22,6 +22,45 @@ The format follows Keep a Changelog; the project uses semantic versioning.
 - **Ghost**: posts published, drafted and scheduled, members in total, paid
   and free, the newsletters, and the latest posts, from the Admin API key of a
   custom integration. ⚠️ Beta.
+- **Silo, in beta.** What is playing on a Silo server, with every user's
+  streams and their posters, how many movies, series and items its library
+  holds, and its libraries with a scan of one or of all, also from a button.
+  Needs an administrator's API key and Silo's own address (port 8090), not
+  its Jellyfin port. Only the posters Silo signs are fetched with the key;
+  any other picture path is refused. Built from Silo's API before its 1.0.
+  From nexdeck 1.14.0.
+
+### Changed
+
+- **Dawarich in kilometres or miles.** Both Dawarich cards get a Unit option
+  (as in Dawarich, kilometres, miles), read the unit from the account's
+  settings and convert, since Dawarich's API answers in kilometres whatever
+  the account is set to. When the settings cannot be read, the unit named
+  last stays. The month is recorded apart for each unit, so a chart never
+  joins both. From nexdeck 1.15.0.
+
+### Fixed
+
+- **Pocket ID 3.** Pocket ID 3 moved its user list and its audit log to new
+  addresses, so both cards and the connection test failed after the upgrade.
+  HexDeck asks for the new ones first and falls back to those of Pocket ID 2,
+  so both versions work, and it notices when Pocket ID is upgraded while
+  HexDeck keeps running. A key that lacks a permission is now told which one:
+  Users needs `users:read`, Recent sign-ins `audit-logs:read`.
+  From nexdeck 1.15.1.
+
+### Security
+
+- **parse5 8.1.1**, for GHSA-wp8c-jm64-5g84 (a denial of service through
+  incorrect low-surrogate pairing), with entities 9 that it needs. Only the
+  frontend tests use it. From nexdeck 1.15.0.
+- **glob 15.0.20 and minimatch 11.0.31**, for GHSA-ph72-6qx5-m2gq and
+  GHSA-w4g8-mp59-hhc3 (glob ignore patterns that let matches through) and
+  GHSA-69rp-mmxg-f33g, GHSA-p9q2-3w37-w9wr and GHSA-x3pc-7mcg-p4r2 (memory
+  and CPU use of minimatch patterns). Only the build and the linter use them.
+- **deepmerge and picomatch** are still accepted by the dependency audit,
+  until 31.03.2027: neither has a fixed version yet, and both are reached
+  only by build and test tools with HexDeck's own options.
 
 ## 0.39.1 (2026-12-19)
 
