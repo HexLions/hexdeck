@@ -603,6 +603,27 @@
         "wger muestra los pesos en kilos o libras.",
         "vite y semver pasan a versiones que corrigen nuevos avisos en las herramientas de compilación."
       ]
+    },
+    "0.40.0": {
+      "lead": "HexDeck 0.40.0: seis servicios nuevos, Pocket ID 3, y el loopback rechazado en cualquier forma.",
+      "sections": [
+        {
+          "title": "Seis servicios nuevos",
+          "body": "Plausible y Matomo (visitantes ahora, las cifras de hoy, páginas más vistas), Icinga (los problemas que nadie ha atendido), PiKVM (el equipo que controla, solo lectura), Ghost (entradas, miembros, newsletters) y Silo (qué se reproduce, la biblioteca y un escaneo). Todos en beta.",
+          "path": "Sistema > Conexiones"
+        },
+        {
+          "title": "Cualquier forma de una dirección",
+          "body": "El loopback y la dirección de metadatos de la nube se rechazan se escriban como se escriban, por ejemplo 127.1 o 2130706433, en canales de notificación, comprobaciones de alcance y redirecciones.",
+          "path": "Sistema > Conexiones"
+        }
+      ],
+      "smallTitle": "Cosas más pequeñas",
+      "small": [
+        "Pocket ID 3 funciona con ambas tarjetas; Pocket ID 2 también.",
+        "Dawarich muestra las distancias en kilómetros o millas.",
+        "glob, minimatch y parse5 pasan a versiones que corrigen nuevos avisos."
+      ]
     }
   }
 }
