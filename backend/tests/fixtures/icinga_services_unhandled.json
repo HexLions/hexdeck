@@ -1,0 +1,31 @@
+{
+ "results": [
+  {
+   "attrs": {
+    "state": 2.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "web-1!disk /",
+   "type": "Service"
+  },
+  {
+   "attrs": {
+    "state": 1.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "web-1!apt",
+   "type": "Service"
+  },
+  {
+   "attrs": {
+    "state": 3.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "db-1!backup age",
+   "type": "Service"
+  }
+ ]
+}

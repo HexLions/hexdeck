@@ -1,0 +1,94 @@
+{
+ "results": [
+  {
+   "attrs": {
+    "acknowledgement": 0.0,
+    "display_name": "disk /",
+    "downtime_depth": 0.0,
+    "handled": false,
+    "last_check_result": {
+     "output": "DISK CRITICAL - free space: / 1.2 GiB (3.1%)"
+    },
+    "last_state_change": 1700000100.0,
+    "name": "disk /",
+    "state": 2.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "web-1!disk /",
+   "type": "Service"
+  },
+  {
+   "attrs": {
+    "acknowledgement": 0.0,
+    "display_name": "apt",
+    "downtime_depth": 0.0,
+    "handled": false,
+    "last_check_result": {
+     "output": "APT WARNING: 14 packages available for upgrade"
+    },
+    "last_state_change": 1700000200.0,
+    "name": "apt",
+    "state": 1.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "web-1!apt",
+   "type": "Service"
+  },
+  {
+   "attrs": {
+    "acknowledgement": 0.0,
+    "display_name": "backup age",
+    "downtime_depth": 0.0,
+    "handled": false,
+    "last_check_result": {
+     "output": "UNKNOWN - cannot read /var/backups"
+    },
+    "last_state_change": 1700000300.0,
+    "name": "backup age",
+    "state": 3.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "db-1!backup age",
+   "type": "Service"
+  },
+  {
+   "attrs": {
+    "acknowledgement": 0.0,
+    "display_name": "http",
+    "downtime_depth": 1.0,
+    "handled": true,
+    "last_check_result": {
+     "output": "connect to address 192.168.1.30 and port 443: Connection refused"
+    },
+    "last_state_change": 1700000400.0,
+    "name": "http",
+    "state": 2.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "web-1!http",
+   "type": "Service"
+  },
+  {
+   "attrs": {
+    "acknowledgement": 0.0,
+    "display_name": "ssh",
+    "downtime_depth": 0.0,
+    "handled": true,
+    "last_check_result": {
+     "output": "CRITICAL - socket timeout"
+    },
+    "last_state_change": 1700000500.0,
+    "name": "ssh",
+    "state": 2.0
+   },
+   "joins": {},
+   "meta": {},
+   "name": "nas-2!ssh",
+   "type": "Service"
+  }
+ ]
+}

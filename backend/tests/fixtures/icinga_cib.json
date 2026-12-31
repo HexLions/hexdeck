@@ -1,0 +1,34 @@
+{
+ "results": [
+  {
+   "name": "CIB",
+   "perfdata": [],
+   "status": {
+    "active_host_checks": 0.2,
+    "active_service_checks": 1.1,
+    "avg_latency": 0.003,
+    "uptime": 86400.5,
+    "num_hosts_up": 9,
+    "num_hosts_down": 1,
+    "num_hosts_pending": 1,
+    "num_hosts_unreachable": 1,
+    "num_hosts_flapping": 0,
+    "num_hosts_in_downtime": 0,
+    "num_hosts_acknowledged": 1,
+    "num_hosts_handled": 1,
+    "num_hosts_problem": 2,
+    "num_services_ok": 40,
+    "num_services_warning": 2,
+    "num_services_critical": 3,
+    "num_services_unknown": 3,
+    "num_services_pending": 2,
+    "num_services_unreachable": 0,
+    "num_services_flapping": 0,
+    "num_services_in_downtime": 1,
+    "num_services_acknowledged": 0,
+    "num_services_handled": 9,
+    "num_services_problem": 6
+   }
+  }
+ ]
+}
