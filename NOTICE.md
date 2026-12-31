@@ -722,6 +722,31 @@ Updated at every milestone.
 - **Kanboard's JSON-RPC API, read-only.** Written from Kanboard v1.2.58's
   source (`jsonrpc.php`, `app/Api/`, the JSON-RPC library under `libs/`) and
   its API documentation. Not yet run against an installation.
+- **Plausible Analytics, from its source.** Visitors now, today's numbers and
+  the top pages come from `POST /api/v2/query` and
+  `GET /api/v1/stats/realtime/visitors` with a Stats API key as Bearer.
+  Written from Plausible v3.2.2 (router, `authorize_public_api.ex`, the
+  query controller) and its docs repository. Not yet run against an
+  instance.
+- **Matomo's Reporting API, read-only.** The overview is one
+  `API.getBulkRequest` POST (`VisitsSummary.get` for the day and the month,
+  `Live.getCounters` for the last 30 minutes), the top pages one
+  `Actions.getPageUrls` with `flat=1`. The token is sent in the POST body.
+  Written from Matomo's source at 6.0.1. Not yet run against an instance.
+- **Icinga 2's REST API, read-only.** The counts come from `/v1/status/CIB`,
+  the problems from `/v1/objects/hosts` and `/v1/objects/services` with a
+  filter on `problem`. Written from Icinga 2's source at v2.16.7
+  (`lib/remote/`, `lib/icinga/cib.cpp`) and its API documentation. Not yet
+  run against an installation.
+- **PiKVM, read-only.** Host power, disk activity, video signal, virtual
+  drive and the PiKVM's own temperature and version, from `/api/info`,
+  `/api/atx`, `/api/streamer` and `/api/msd`. Written from kvmd's source at
+  v4.250 and ustreamer's state output; not yet run against a PiKVM. The
+  two-step login code is worked out from the TOTP secret with the library's
+  defaults.
+- **Ghost's Admin API, read-only.** Written from Ghost's source at v6.85.2 (`ghost/core/server/auth/api-key/admin.ts`, the admin routes and the posts, members and newsletters endpoints) and the Admin API documentation. Not yet run against an installation.
+- **The key is signed into a token by HexDeck**: HS256, the secret decoded from hex, `aud` `/admin/`, valid for four minutes and renewed every minute. A clock that differs by minutes makes Ghost refuse a right key.
+- **Counts come from `meta.pagination.total`** with `limit=1` and `fields=id`; no post or member is downloaded to be counted.
 - **What a user sees.** The whole instance with the application token or an
   administrator; with any other user, its projects and the overdue tasks
   assigned to it.
