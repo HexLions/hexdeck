@@ -1,0 +1,17 @@
+{
+ "site": {"site": {"title": "Homelab Notes", "description": "Notes", "logo": null, "icon": null, "cover_image": null, "accent_color": "#15171a", "locale": "en", "timezone": "Etc/UTC", "url": "https://ghost.local/", "version": "6.85", "allow_external_signup": true, "site_uuid": "8c5b0f6e-0000-4000-8000-000000000001"}},
+ "posts_published": {"posts": [{"id": "6650a1b2c3d4e5f600000001"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 128, "total": 128, "next": 2, "prev": null}}},
+ "posts_draft": {"posts": [{"id": "6650a1b2c3d4e5f600000002"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 6, "total": 6, "next": 2, "prev": null}}},
+ "posts_scheduled": {"posts": [{"id": "6650a1b2c3d4e5f600000003"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 2, "total": 2, "next": 2, "prev": null}}},
+ "members": {"members": [{"id": "6650a1b2c3d4e5f600000010"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 1840, "total": 1840, "next": 2, "prev": null}}},
+ "members_paid": {"members": [{"id": "6650a1b2c3d4e5f600000011"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 212, "total": 212, "next": 2, "prev": null}}},
+ "members_free": {"members": [{"id": "6650a1b2c3d4e5f600000012"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 1610, "total": 1610, "next": 2, "prev": null}}},
+ "newsletters": {"newsletters": [{"id": "6650a1b2c3d4e5f600000020"}], "meta": {"pagination": {"page": 1, "limit": 1, "pages": 2, "total": 2, "next": 2, "prev": null}}},
+ "latest": {"posts": [
+  {"id": "6650a1b2c3d4e5f600000101", "title": "Why we moved the blog to Ghost", "status": "published", "published_at": "2026-12-30T09:00:00.000Z", "updated_at": "2026-12-30T10:00:00.000Z"},
+  {"id": "6650a1b2c3d4e5f600000102", "title": "Notes from the homelab, part 4", "status": "draft", "published_at": null, "updated_at": "2026-12-30T09:30:00.000Z"},
+  {"id": "6650a1b2c3d4e5f600000103", "title": "The winter newsletter", "status": "scheduled", "published_at": "2027-01-02T08:00:00.000Z", "updated_at": "2026-12-29T11:00:00.000Z"}
+ ], "meta": {"pagination": {"page": 1, "limit": 8, "pages": 17, "total": 134, "next": 2, "prev": null}}},
+ "unknown_key": {"errors": [{"message": "Unknown Admin API Key", "context": null, "type": "UnauthorizedError", "details": null, "property": null, "help": null, "code": "UNKNOWN_ADMIN_API_KEY", "id": "00000000-0000-4000-8000-000000000001", "ghostErrorCode": null}]},
+ "bad_signature": {"errors": [{"message": "Invalid token: invalid signature", "context": null, "type": "UnauthorizedError", "details": null, "property": null, "help": null, "code": "INVALID_JWT", "id": "00000000-0000-4000-8000-000000000002", "ghostErrorCode": null}]}
+}
